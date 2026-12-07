@@ -54,7 +54,7 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [x] Catalogue versionné, tests de validation des profils et de non-écrasement ; validation multi-projets réels reste à effectuer.
 - [ ] Revue et acceptation de la PR T5 par le mainteneur.
 
-## Principes de livraison
+## T6 — Manifeste des besoins d'environnement\n- [x] Définir un manifeste JSON versionné et son schéma.\n- [x] Rendre sa maintenance obligatoire dans le contrat commun des agents.\n- [x] Ajouter un exemple couvrant outils, fichiers de projet et matériel.\n- [x] Documenter la détection déclarative sans exécution de commandes issues du dépôt.\n- [ ] Valider le format et les usages sur plusieurs dépôts Blobora réels.\n- [ ] Étendre les outils locaux pour inventorier et diagnostiquer les besoins déclarés.\n\n## Principes de livraison
 
 - Ne pas marquer une capacité comme terminée sur la seule base de sa documentation.
 - Chaque jalon produit des livrables testés et une note de validation.
