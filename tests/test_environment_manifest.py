@@ -1,6 +1,5 @@
 """Tests de cohérence du manifeste d'environnement et de son exemple."""
 import json
-import re
 import unittest
 from pathlib import Path
 
@@ -42,6 +41,7 @@ class EnvironmentManifestTests(unittest.TestCase):
                     relative = Path(detection["path"])
                     self.assertFalse(relative.is_absolute())
                     self.assertNotIn("..", relative.parts)
+                    self.assertNotRegex(detection["path"], r"^[A-Za-z]:")
 
     def test_agent_contract_requires_manifest_maintenance(self):
         contract = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
