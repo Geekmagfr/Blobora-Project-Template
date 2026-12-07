@@ -54,7 +54,14 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [x] Catalogue versionné, tests de validation des profils et de non-écrasement ; validation multi-projets réels reste à effectuer.
 - [ ] Revue et acceptation de la PR T5 par le mainteneur.
 
-## T6 — Manifeste des besoins d'environnement\n- [x] Définir un manifeste JSON versionné et son schéma.\n- [x] Rendre sa maintenance obligatoire dans le contrat commun des agents.\n- [x] Ajouter un exemple couvrant outils, fichiers de projet et matériel.\n- [x] Documenter la détection déclarative sans exécution de commandes issues du dépôt.\n- [ ] Valider le format et les usages sur plusieurs dépôts Blobora réels.\n- [ ] Étendre les outils locaux pour inventorier et diagnostiquer les besoins déclarés.\n\n## Principes de livraison
+## T6 — Manifeste des besoins d'environnement\n- [x] Définir un manifeste JSON versionné et son schéma.\n- [x] Rendre sa maintenance obligatoire dans le contrat commun des agents.\n- [x] Ajouter un exemple couvrant outils, fichiers de projet et matériel.\n- [x] Documenter la détection déclarative sans exécution de commandes issues du dépôt.\n- [ ] Valider le format et les usages sur plusieurs dépôts Blobora réels.\n- [ ] Étendre les outils locaux pour inventorier et diagnostiquer les besoins déclarés.\n\n## T7 — Stratégie de validation continue (CI-01)
+- [ ] Définir les niveaux de validation PR rapide, PR complète, compatibilité, livraison et maintenance.
+- [ ] Formaliser le catalogue de contrôles, les exigences de sécurité et les règles de conception des workflows.
+- [ ] Rendre obligatoire l'analyse de couverture CI et la mise à jour des workflows par les agents IA.
+- [ ] Définir la distinction entre résultats automatisés, ignorés, non applicables et validations manuelles.
+- [ ] Expérimenter l'adoption sur plusieurs dépôts Blobora avant de définir un éventuel manifeste machine-readable.
+
+## Principes de livraison
 
 - Ne pas marquer une capacité comme terminée sur la seule base de sa documentation.
 - Chaque jalon produit des livrables testés et une note de validation.
