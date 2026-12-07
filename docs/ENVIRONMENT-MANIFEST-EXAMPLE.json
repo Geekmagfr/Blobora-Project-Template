@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "project": "Example Project",
+  "description": "Exemple illustratif à adapter.",
+  "requirements": [
+    {
+      "id": "node",
+      "name": "Node.js",
+      "category": "runtime",
+      "purpose": "Exécuter les outils de développement du projet.",
+      "scopes": [
+        "development",
+        "build",
+        "test"
+      ],
+      "required": true,
+      "version": {
+        "scheme": "semver",
+        "minimum": "20"
+      },
+      "platforms": [
+        "macos",
+        "linux",
+        "windows"
+      ],
+      "detection": {
+        "type": "executable",
+        "command": "node",
+        "version_probe": "node.version"
+      },
+      "documentation_url": "https://nodejs.org/docs/latest/api/"
+    },
+    {
+      "id": "local-config",
+      "name": "Configuration du projet",
+      "category": "application",
+      "purpose": "Repérer la configuration versionnée nécessaire au projet.",
+      "scopes": [
+        "development",
+        "runtime"
+      ],
+      "required": true,
+      "platforms": [
+        "all"
+      ],
+      "detection": {
+        "type": "project_file",
+        "path": "config/app.example.json"
+      }
+    },
+    {
+      "id": "hardware-target",
+      "name": "Carte cible",
+      "category": "hardware",
+      "purpose": "Carte physique nécessaire aux tests sur matériel.",
+      "scopes": [
+        "test",
+        "operation"
+      ],
+      "required": false,
+      "platforms": [
+        "all"
+      ],
+      "detection": {
+        "type": "manual"
+      }
+    }
+  ]
+}

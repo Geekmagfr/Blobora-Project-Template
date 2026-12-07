@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "project": "Blobora Project Template",
+  "description": "Outils nécessaires au développement et à la documentation du template.",
+  "requirements": [
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "cli",
+      "purpose": "Gestion du dépôt, détection des changements et workflows de contribution.",
+      "scopes": [
+        "development",
+        "test"
+      ],
+      "required": true,
+      "version": {
+        "scheme": "numeric",
+        "minimum": "2.30"
+      },
+      "platforms": [
+        "macos",
+        "linux",
+        "windows"
+      ],
+      "detection": {
+        "type": "executable",
+        "command": "git",
+        "version_probe": "git.version"
+      },
+      "documentation_url": "https://git-scm.com/doc"
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "runtime",
+      "purpose": "Exécution de la CLI Blobora et de ses tests.",
+      "scopes": [
+        "development",
+        "test",
+        "build"
+      ],
+      "required": true,
+      "version": {
+        "scheme": "numeric",
+        "minimum": "3.11"
+      },
+      "platforms": [
+        "macos",
+        "linux",
+        "windows"
+      ],
+      "detection": {
+        "type": "executable",
+        "command": "python3",
+        "version_probe": "python.version"
+      },
+      "documentation_url": "https://docs.python.org/3/"
+    },
+    {
+      "id": "mkdocs",
+      "name": "MkDocs",
+      "category": "cli",
+      "purpose": "Prévisualisation et génération du Project Hub (fonctionnalité facultative).",
+      "scopes": [
+        "documentation"
+      ],
+      "required": false,
+      "version": {
+        "scheme": "semver",
+        "minimum": "1.6"
+      },
+      "platforms": [
+        "macos",
+        "linux",
+        "windows"
+      ],
+      "detection": {
+        "type": "executable",
+        "command": "mkdocs",
+        "version_probe": "mkdocs.version"
+      },
+      "documentation_url": "https://www.mkdocs.org/"
+    }
+  ]
+}
