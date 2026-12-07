@@ -77,7 +77,10 @@ def load_config() -> dict[str, Any]:
     return data
 
 def write_local(relative: str, content: str) -> None:
-    target = (ROOT / relative).resolve()
+    requested = Path(relative)
+    if requested.is_absolute() or ".." in requested.parts:
+        raise BloboraError("Le chemin du rapport doit rester relatif à .local/.")
+    target = (LOCAL / requested).resolve()
     try:
         target.relative_to(LOCAL.resolve())
     except ValueError as exc:

@@ -26,7 +26,12 @@ class BloboraCliTests(unittest.TestCase):
     def test_ignores_sensitive_file_names(self):
         self.assertTrue(cli.is_sensitive(Path(".env")))
         self.assertTrue(cli.is_sensitive(Path("credentials.json")))
+        self.assertTrue(cli.is_sensitive(Path(".npmrc")))
         self.assertFalse(cli.is_sensitive(Path("README.md")))
+
+    def test_report_path_cannot_escape_local_directory(self):
+        with self.assertRaises(cli.BloboraError):
+            cli.write_local("../outside.txt", "nope")
 
 if __name__ == "__main__":
     unittest.main()
