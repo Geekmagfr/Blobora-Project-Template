@@ -1,5 +1,14 @@
 # Licences, dépendances et provenance
 
+## Licence de ce dépôt
+
+Le code de Blobora Project Template est distribué sous **GNU Affero General Public License version 3 (AGPLv3)**, comme Blobora Portal. Le texte complet est fourni dans [LICENSE](../LICENSE). Identifiant SPDX : `AGPL-3.0-only`.
+
+Les droits sur le nom et le logo Blobora sont distincts de la licence du code. Les conditions de référence sont décrites dans [TRADEMARKS.md](../TRADEMARKS.md). Un fork doit choisir son propre nom et son propre logo ; une mention descriptive « basé sur Blobora » reste possible sans suggérer d'affiliation officielle.
+
+Les projets créés à partir de ce template doivent choisir et documenter leur propre licence : la licence du template ne doit pas être propagée automatiquement sans examiner les choix du projet dérivé, les éléments repris et les obligations applicables.
+
+
 ## Principe
 
 Aucune intégration de code, bibliothèque, modèle, dataset, police, image, documentation ou ressource externe ne doit être faite sans identifier sa provenance et les conditions applicables.
