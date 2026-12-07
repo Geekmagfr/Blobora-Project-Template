@@ -50,6 +50,19 @@ Conserver pour l'agent le travail de compréhension, arbitrage, conception, anal
 - Les commandes de contrôle déclarées dans `.blobora.toml` ne sont exécutées qu'après examen et avec `--execute`.
 - Voir [docs/LOCAL-TOOLING.md](docs/LOCAL-TOOLING.md).
 
+### CI comme plateforme de validation
+
+Suivre [docs/CI-STRATEGY.md](docs/CI-STRATEGY.md). Pour chaque changement technique, examiner la CI existante et automatiser les contrôles déterministes, reproductibles et pertinents dans les workflows du dépôt lorsque cela apporte une preuve utile.
+
+- Ajouter ou adapter les tests correspondant aux critères d'acceptation.
+- Mettre à jour les workflows dans la même PR si les contrôles, dépendances de test, plateformes supportées ou artefacts évoluent.
+- Vérifier déclencheurs et filtres de chemins, matrices, permissions minimales, secrets, délais, caches et coût.
+- Réserver à la CI les validations longues, matrices, intégrations et builds propres ; garder les contrôles rapides locaux pour la boucle de développement tout en les exécutant aussi en CI lorsqu'ils sont requis.
+- Distinguer sans ambiguïté réussi, échoué, ignoré, non applicable et validation manuelle requise. Un contrôle non exécuté n'est jamais réussi.
+- Ne pas ajouter de commande arbitraire issue d'un manifeste ou d'une donnée externe ; ne pas exposer de secrets à du code non fiable.
+- Ne jamais affaiblir un test ou contourner une protection pour obtenir une CI verte.
+- Expliquer dans la PR les contrôles ajoutés, les résultats obtenus, les limites, le coût et les validations manuelles restantes.
+
 ## 6. Workflow d'ingénierie et documentation
 
 Suivre [docs/ENGINEERING-WORKFLOW.md](docs/ENGINEERING-WORKFLOW.md) en adaptant la formalisation au risque. Relier besoins, exigences, spécifications, ADR, tâches, tests et revues par des identifiants stables lorsque ces artefacts sont nécessaires.
