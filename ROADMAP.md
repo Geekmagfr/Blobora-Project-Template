@@ -7,7 +7,8 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [x] Définir recherche open source, archivage et évaluation des licences.
 - [x] Définir délégation aux outils locaux et garde-fous.
 - [x] Définir Project Hub et espaces documentaires.
-- [ ] Choisir explicitement la licence de ce dépôt.
+- [x] Adopter GNU AGPLv3, comme Blobora Portal.
+- [x] Formaliser la séparation entre licence du code et droits sur le nom/logo Blobora.
 - [ ] Revue humaine et validation du socle.
 
 ## T1 — Recherche, provenance et réutilisation
