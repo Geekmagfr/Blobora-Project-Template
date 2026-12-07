@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "id": "software",
+      "title": "Logiciel généraliste",
+      "file": "software.md",
+      "summary": "Applications, bibliothèques, outils CLI et services."
+    },
+    {
+      "id": "web",
+      "title": "Web",
+      "file": "web.md",
+      "summary": "Sites, applications web, API et PWA."
+    },
+    {
+      "id": "android",
+      "title": "Android",
+      "file": "android.md",
+      "summary": "Applications Android, head units et périphériques."
+    },
+    {
+      "id": "embedded",
+      "title": "Systèmes embarqués",
+      "file": "embedded.md",
+      "summary": "Firmware, microcontrôleurs, RTOS et passerelles."
+    },
+    {
+      "id": "electronics",
+      "title": "Électronique",
+      "file": "electronics.md",
+      "summary": "Circuits, PCB, câblage et intégration électrique."
+    },
+    {
+      "id": "cad3d",
+      "title": "CAO / 3D",
+      "file": "cad3d.md",
+      "summary": "Conception paramétrique, assemblages et fabrication additive."
+    },
+    {
+      "id": "infrastructure",
+      "title": "Infrastructure",
+      "file": "infrastructure.md",
+      "summary": "Serveurs, conteneurs, réseau, stockage et CI/CD."
+    }
+  ]
+}

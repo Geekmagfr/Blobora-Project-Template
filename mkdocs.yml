@@ -9,6 +9,7 @@ nav:
   - Accueil: public/index.md
   - Présentation: public/presentation.md
   - Fonctionnalités: public/features.md
+  - Profils: public/profiles.md
   - Interface: public/interface.md
   - Journal: public/changelog.md
   - Documentation interne:

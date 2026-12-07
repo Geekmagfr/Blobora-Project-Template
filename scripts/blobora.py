@@ -288,6 +288,26 @@ def command_hub(args: argparse.Namespace) -> int:
     return run_hub(ROOT)
 
 
+def command_project(args: argparse.Namespace) -> int:
+    from profiles import main as profiles_main
+    argv = ["init"]
+    if args.name is not None:
+        argv.extend(["--name", args.name])
+    if args.description is not None:
+        argv.extend(["--description", args.description])
+    if args.profiles is not None:
+        argv.extend(["--profiles", args.profiles])
+    if args.force:
+        argv.append("--force")
+    return profiles_main(argv)
+
+
+def command_profile(args: argparse.Namespace) -> int:
+    from profiles import main as profiles_main
+    argv = ["list"] if args.profile_action == "list" else ["show", args.profile_name]
+    return profiles_main(argv)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="blobora", description="Outils locaux communs aux projets Blobora.")
     parser.add_argument("--version", action="version", version="Blobora CLI 0.1.0")
@@ -305,6 +325,20 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-total-bytes", type=int, default=500_000)
     p.add_argument("--output", help="Écrire le paquet sous .local/.")
     p.set_defaults(func=command_context)
+    p = sub.add_parser("project", help="Initialiser la configuration d'un projet depuis le template.")
+    project_actions = p.add_subparsers(dest="project_action", required=True)
+    init = project_actions.add_parser("init", help="Créer les métadonnées et le profil actif du projet.")
+    init.add_argument("--name", help="Nom du projet.")
+    init.add_argument("--description", default="", help="Description courte.")
+    init.add_argument("--profiles", help="Profils séparés par des virgules (vide = aucun).")
+    init.add_argument("--force", action="store_true", help="Remplacer uniquement les deux fichiers générés.")
+    init.set_defaults(func=command_project)
+    p = sub.add_parser("profile", help="Consulter le catalogue des profils spécialisés.")
+    profile_actions = p.add_subparsers(dest="profile_action", required=True)
+    profile_actions.add_parser("list", help="Lister les profils disponibles.")
+    show = profile_actions.add_parser("show", help="Afficher un profil.")
+    show.add_argument("profile_name")
+    p.set_defaults(func=command_profile)
     p = sub.add_parser("hub", help="Lancer, valider ou générer le Project Hub.")
     hub_actions = p.add_subparsers(dest="hub_action")
     hub_actions.add_parser("serve", help="Prévisualisation locale interactive.")
