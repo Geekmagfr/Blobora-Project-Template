@@ -1,0 +1,21 @@
+[
+  {
+    "id": "unique-component-id",
+    "name": "Component name",
+    "version": "exact version, tag or commit",
+    "source_url": "https://example.org/source",
+    "license": "license expression or unknown",
+    "spdx": "SPDX expression or NOASSERTION",
+    "verification_status": "verified | partial | unknown | blocked",
+    "decision": "approved | pending | rejected | removed",
+    "reviewed_on": "YYYY-MM-DD",
+    "files_used": [
+      "path/in/repository"
+    ],
+    "copyright_and_attribution": "required notices or unknown",
+    "modifications": "none or describe changes",
+    "reason": "why this dependency is used",
+    "reviewer": "human reviewer",
+    "notes": "open questions and evidence"
+  }
+]

@@ -46,3 +46,12 @@ Ne pas confondre popularité, activité récente et qualité. Documenter les lim
 ## Respect des droits
 
 S'inspirer d'une idée ou d'un comportement observable ne donne pas le droit de copier du code, documentation, assets, marques ou éléments protégés. Toute réimplémentation doit être conçue indépendamment et respecter les droits applicables.
+
+
+## Outils de recherche et provenance
+
+- Les fiches de projets étudiés sont archivées dans `docs/research/projects/` avec leur métadonnée `project.json`.
+- Les composants réellement intégrés sont enregistrés séparément dans `docs/research/third-party-components.json`.
+- L'index et l'inventaire sont produits par `scripts/t1.py` ; les écritures sont opt-in.
+- L'inventaire générique ne constitue pas une SBOM complète et ne décide pas de la compatibilité juridique.
+- Les alternatives propriétaires/non libres ne sont recherchées que sur demande explicite.

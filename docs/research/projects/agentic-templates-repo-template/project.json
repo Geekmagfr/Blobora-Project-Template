@@ -1,0 +1,14 @@
+{
+  "id": "agentic-templates-repo-template",
+  "name": "agentic-templates/repo-template",
+  "url": "https://github.com/agentic-templates/repo-template",
+  "category": "template",
+  "consulted_on": "2026-12-07",
+  "version_examined": "default branch snapshot; exact commit not pinned",
+  "license_declared": "unknown",
+  "license_verified": "unknown",
+  "decision": "inspire",
+  "status": "unknown",
+  "notes_file": "docs/research/projects/agentic-templates-repo-template.md",
+  "summary": "Initial reference study; license and maintenance status require verification before any reuse."
+}
