@@ -33,8 +33,9 @@ Ce dépôt définit une méthode reproductible, indépendante d'un langage, d'un
 | Recherche et archivage | [docs/RESEARCH-AND-REUSE.md](docs/RESEARCH-AND-REUSE.md) |
 | Licences et provenance | [docs/LICENSING.md](docs/LICENSING.md) |
 | Outils locaux | [docs/LOCAL-TOOLING.md](docs/LOCAL-TOOLING.md) |
+| Workflow d'ingénierie et modèles | [docs/ENGINEERING-WORKFLOW.md](docs/ENGINEERING-WORKFLOW.md) |
 | Project Hub | [docs/PROJECT-HUB.md](docs/PROJECT-HUB.md) |
-| Workflow | [docs/WORKFLOW.md](docs/WORKFLOW.md) |
+| Workflow de livraison | [docs/WORKFLOW.md](docs/WORKFLOW.md) |
 | Roadmap | [ROADMAP.md](ROADMAP.md) |
 
 ## Outils locaux
