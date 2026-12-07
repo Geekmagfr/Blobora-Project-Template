@@ -56,6 +56,8 @@ Conserver pour l'agent le travail de compréhension, arbitrage, conception, anal
 - Les scripts ne modifient pas les sources métier par défaut.
 - Toute écriture automatique doit être explicite, limitée et si possible précédée d'un mode simulation.
 - Voir [docs/LOCAL-TOOLING.md](docs/LOCAL-TOOLING.md).
+- Utiliser les validateurs locaux avant de demander à l'agent de relire des métadonnées répétitives.
+- Distinguer une fiche de projet étudié du registre des composants effectivement intégrés.
 
 ## 6. Documentation vivante
 

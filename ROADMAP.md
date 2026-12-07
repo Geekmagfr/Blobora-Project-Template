@@ -12,11 +12,13 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [ ] Revue humaine et validation du socle.
 
 ## T1 — Recherche, provenance et réutilisation
-- [ ] Modèles de fiches de recherche et registre des composants externes.
-- [ ] Outil d'indexation des projets similaires archivés.
-- [ ] Contrôles SPDX/REUSE et inventaire des dépendances.
-- [ ] Rapport de provenance et alertes de compatibilité à examiner.
-- [ ] Règles de recherche conditionnelle des solutions propriétaires.
+- [x] Modèle de métadonnées machine-readable pour les projets similaires archivés.
+- [x] Index local des projets similaires archivés et validation des fiches.
+- [x] Registre machine-readable des composants tiers réellement intégrés.
+- [x] Inventaire initial des manifestes, fichiers de licence et déclarations SPDX.
+- [x] Procédure REUSE et exécution isolée facultative via Docker.
+- [x] Politique de recherche conditionnelle des solutions propriétaires.
+- [ ] Audit approfondi des licences et SBOM par écosystème (profils spécialisés, T5).
 
 ## T2 — Infrastructure locale d'assistance IA
 - [ ] CLI commune et multiplateforme.

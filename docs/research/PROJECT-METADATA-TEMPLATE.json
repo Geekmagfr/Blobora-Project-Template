@@ -1,0 +1,14 @@
+{
+  "id": "unique-kebab-case",
+  "name": "Project name",
+  "url": "https://example.org/project",
+  "category": "library | application | tool | template | dataset | asset | other",
+  "consulted_on": "YYYY-MM-DD",
+  "version_examined": "tag, release or commit SHA",
+  "license_declared": "SPDX identifier or unknown",
+  "license_verified": "yes | no | partial | unknown",
+  "decision": "reuse | depend | adapt | inspire | develop | reject | study",
+  "status": "active | maintenance | dormant | archived | unknown",
+  "notes_file": "docs/research/projects/project-name.md",
+  "summary": "Short factual summary."
+}

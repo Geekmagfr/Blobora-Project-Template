@@ -1,0 +1,36 @@
+name: T1 research and provenance validation
+
+on:
+  push:
+    paths:
+      - "scripts/t1.py"
+      - "docs/research/**"
+      - ".github/workflows/t1-validation.yml"
+  pull_request:
+    paths:
+      - "scripts/t1.py"
+      - "docs/research/**"
+      - ".github/workflows/t1-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile helper
+        run: python -m py_compile scripts/t1.py
+      - name: Validate registries
+        run: python scripts/t1.py validate
+      - name: Check inventory command
+        run: python scripts/t1.py inventory --json > "$RUNNER_TEMP/t1-inventory.json"
+      - name: Check research index generation (stdout only)
+        run: python scripts/t1.py index-research > "$RUNNER_TEMP/research-index.md"

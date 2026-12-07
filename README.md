@@ -37,6 +37,16 @@ Ce dépôt définit une méthode reproductible, indépendante d'un langage, d'un
 | Workflow | [docs/WORKFLOW.md](docs/WORKFLOW.md) |
 | Roadmap | [ROADMAP.md](ROADMAP.md) |
 
+## Outils T1
+
+Le premier utilitaire local est disponible, sans dépendance Python externe :
+
+    python3 scripts/t1.py validate
+    python3 scripts/t1.py index-research
+    python3 scripts/t1.py inventory
+
+Les commandes qui écrivent nécessitent une option explicite (--write). Voir [docs/research/README.md](docs/research/README.md).
+
 ## État du template
 
 Ce dépôt formalise d'abord les règles et contrats de fonctionnement. Les scripts, le lanceur Project Hub et les profils spécialisés seront ajoutés par étapes, avec tests et validation. Une fonctionnalité décrite n'est pas réputée implémentée tant qu'un outil fonctionnel et vérifié n'existe pas.
