@@ -1,0 +1,54 @@
+name: T2 local CLI
+
+on:
+  push:
+    paths:
+      - "scripts/blobora.py"
+      - "scripts/t1.py"
+      - "tests/**"
+      - ".blobora.toml"
+      - "docs/**"
+      - "AGENTS.md"
+      - "README.md"
+      - "ROADMAP.md"
+      - ".github/workflows/t2-cli.yml"
+  pull_request:
+    paths:
+      - "scripts/blobora.py"
+      - "scripts/t1.py"
+      - "tests/**"
+      - ".blobora.toml"
+      - "docs/**"
+      - "AGENTS.md"
+      - "README.md"
+      - "ROADMAP.md"
+      - ".github/workflows/t2-cli.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile tools
+        run: python -m py_compile scripts/blobora.py scripts/t1.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: CLI status
+        run: python scripts/blobora.py status
+      - name: Validate repository
+        run: python scripts/blobora.py validate
+      - name: Inventory smoke test
+        run: python scripts/blobora.py inventory --output ci/inventory.json
+      - name: Context bundle smoke test
+        run: python scripts/blobora.py context AGENTS.md docs/LOCAL-TOOLING.md --output ci/context.md
+      - name: Configured checks (simulation)
+        run: python scripts/blobora.py check
+      - name: T1 registry validation
+        run: python scripts/t1.py validate

@@ -37,19 +37,21 @@ Ce dépôt définit une méthode reproductible, indépendante d'un langage, d'un
 | Workflow | [docs/WORKFLOW.md](docs/WORKFLOW.md) |
 | Roadmap | [ROADMAP.md](ROADMAP.md) |
 
-## Outils T1
+## Outils locaux
 
-Le premier utilitaire local est disponible, sans dépendance Python externe :
+Prérequis : Python 3.11+. Aucun paquet Python externe requis pour les outils T1/T2.
 
-    python3 scripts/t1.py validate
-    python3 scripts/t1.py index-research
-    python3 scripts/t1.py inventory
+    python3 scripts/blobora.py status
+    python3 scripts/blobora.py inventory
+    python3 scripts/blobora.py context AGENTS.md docs
+    python3 scripts/blobora.py validate
+    python3 scripts/blobora.py check
 
-Les commandes qui écrivent nécessitent une option explicite (--write). Voir [docs/research/README.md](docs/research/README.md).
+Pour exécuter les contrôles déclarés dans `.blobora.toml`, ajouter explicitement `--execute`. Les rapports sont écrits uniquement sous `.local/`. Voir [docs/LOCAL-TOOLING.md](docs/LOCAL-TOOLING.md).
 
 ## État du template
 
-Ce dépôt formalise d'abord les règles et contrats de fonctionnement. Les scripts, le lanceur Project Hub et les profils spécialisés seront ajoutés par étapes, avec tests et validation. Une fonctionnalité décrite n'est pas réputée implémentée tant qu'un outil fonctionnel et vérifié n'existe pas.
+Ce dépôt formalise les règles et contrats de fonctionnement, puis les implémente par étapes. Une fonctionnalité décrite n'est pas réputée disponible tant qu'un outil fonctionnel et vérifié n'existe pas.
 
 ## Licence et identité de marque
 

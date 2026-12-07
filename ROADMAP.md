@@ -9,23 +9,24 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [x] Définir Project Hub et espaces documentaires.
 - [x] Adopter GNU AGPLv3, comme Blobora Portal.
 - [x] Formaliser la séparation entre licence du code et droits sur le nom/logo Blobora.
-- [ ] Revue humaine et validation du socle.
 
 ## T1 — Recherche, provenance et réutilisation
-- [x] Modèle de métadonnées machine-readable pour les projets similaires archivés.
-- [x] Index local des projets similaires archivés et validation des fiches.
-- [x] Registre machine-readable des composants tiers réellement intégrés.
-- [x] Inventaire initial des manifestes, fichiers de licence et déclarations SPDX.
-- [x] Procédure REUSE et exécution isolée facultative via Docker.
-- [x] Politique de recherche conditionnelle des solutions propriétaires.
-- [ ] Audit approfondi des licences et SBOM par écosystème (profils spécialisés, T5).
+- [x] Métadonnées machine-readable pour les projets similaires archivés.
+- [x] Index local et validation des fiches de recherche.
+- [x] Registre distinct des composants tiers intégrés.
+- [x] Inventaire initial des manifestes, licences et déclarations SPDX.
+- [x] Procédure REUSE et utilisation Docker facultative.
+- [x] Recherche des alternatives propriétaires uniquement sur demande.
+- [ ] Audit approfondi des licences et SBOM par écosystème (T5).
 
 ## T2 — Infrastructure locale d'assistance IA
-- [ ] CLI commune et multiplateforme.
-- [ ] Inventaire de dépôt et sélection de contexte.
-- [ ] Contrôles documentaires, liens, métadonnées et cohérence.
-- [ ] Exécution contrôlée des tests/build/lint et rapports compacts.
-- [ ] Mode simulation, périmètres autorisés et journal d'exécution.
+- [x] CLI commune Python 3.11+, sans dépendance externe.
+- [x] Inventaire ciblé du dépôt.
+- [x] Sélection de contexte explicite ou basée sur les changements Git.
+- [x] Exclusion des dossiers générés et fichiers sensibles connus ; redaction heuristique.
+- [x] Contrôles JSON et liens Markdown locaux.
+- [x] Exécution des contrôles configurés, en simulation par défaut et avec autorisation explicite.
+- [ ] Validation multi-plateforme macOS, Linux et Windows par les mainteneurs.
 
 ## T3 — Workflow d'ingénierie
 - [ ] Modèles de besoins, exigences, spécifications et critères d'acceptation.
@@ -46,6 +47,7 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [ ] Profils optionnels : logiciel, web, Android, embarqué, électronique, CAO/3D, infrastructure.
 - [ ] Adaptateurs pour différents agents et environnements.
 - [ ] Assistant de création d'un projet depuis le template.
+- [ ] Audit approfondi des licences et SBOM par écosystème.
 - [ ] Exemples et tests de non-régression du template.
 
 ## Principes de livraison
