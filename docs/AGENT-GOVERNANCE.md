@@ -2,7 +2,7 @@
 
 ## Source de vérité
 
-`AGENTS.md` contient le contrat commun. Les fichiers spécifiques aux outils sont des adaptateurs minimaux. Les règles de sous-dossiers sont placées au plus près des contenus concernés et ne contredisent pas le socle.
+`AGENTS.md` contient le contrat commun. Les fichiers spécifiques aux outils sont des adaptateurs minimaux. Les profils actifs, lorsqu'ils existent, sont synthétisés dans `docs/PROJECT-PROFILE.md` et complètent le contrat sans le remplacer. Les règles de sous-dossiers sont placées au plus près des contenus concernés et ne contredisent pas le socle.
 
 ## Répartition des responsabilités
 

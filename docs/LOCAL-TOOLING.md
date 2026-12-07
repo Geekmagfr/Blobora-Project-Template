@@ -24,6 +24,15 @@ Le point d'entrée est `python3 scripts/blobora.py`. Les commandes générales n
 | `check` | Simule les contrôles configurés |
 | `check --execute` | Exécute les contrôles explicitement autorisés |
 
+## T5 — Profils et initialisation
+
+```sh
+python3 scripts/blobora.py profile list
+python3 scripts/blobora.py profile show android
+python3 scripts/blobora.py project init --name "Mon projet" --description "Description" --profiles android,embedded
+```
+Le catalogue et les règles sont sous `profiles/`. L'initialisation écrit `.blobora-project.json` et `docs/PROJECT-PROFILE.md`, sans modifier le code du projet. `--force` est nécessaire pour remplacer ces deux fichiers générés. Les profils ne sont pas exécutés comme des scripts et n'ajoutent pas de dépendances.
+
 ## T4 — Project Hub
 MkDocs est une dépendance facultative, séparée des outils T1/T2 :
 ```sh

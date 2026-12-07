@@ -12,15 +12,16 @@ CATALOG = PROFILE_DIR / "catalog.json"
 CONFIG = ROOT / ".blobora-project.json"
 PROFILE_OUTPUT = ROOT / "docs" / "PROJECT-PROFILE.md"
 
-def load_catalog():
-    data = json.loads(CATALOG.read_text(encoding="utf-8"))
+def load_catalog(root=ROOT):
+    profile_dir = root / "profiles"
+    data = json.loads((profile_dir / "catalog.json").read_text(encoding="utf-8"))
     profiles = {}
     for item in data.get("profiles", []):
         pid = item.get("id")
         if not isinstance(pid, str) or not pid or pid in profiles:
             raise ValueError("Identifiant de profil absent ou dupliqué.")
-        path = (PROFILE_DIR / item["file"]).resolve()
-        if path.parent != PROFILE_DIR.resolve() or not path.is_file():
+        path = (profile_dir / item["file"]).resolve()
+        if path.parent != profile_dir.resolve() or not path.is_file():
             raise ValueError(f"Fichier de profil invalide : {item.get('file')}")
         profiles[pid] = {**item, "path": path}
     return profiles
@@ -48,20 +49,24 @@ def render_profile(name, description, selected, catalog):
     for pid in selected:
         lines.extend([f"## {catalog[pid]['title']}", "", catalog[pid]["path"].read_text(encoding="utf-8").strip(), ""])
     lines.extend(["## Règle de priorité", "", "Le profil complète le contrat commun ; en cas de contradiction, `AGENTS.md` prévaut. Les spécifications et ADR approuvées du projet précisent ensuite les choix concrets.", ""])
-    return "\n".join(lines)
+    return "
+".join(lines)
 
-def save_project(name, description, selected, force=False):
-    catalog = load_catalog()
-    if CONFIG.exists() and not force:
+def save_project(name, description, selected, force=False, root=ROOT):
+    config_path = root / ".blobora-project.json"
+    profile_output = root / "docs" / "PROJECT-PROFILE.md"
+    catalog = load_catalog(root)
+    if config_path.exists() and not force:
         raise FileExistsError(".blobora-project.json existe déjà ; utiliser --force pour le remplacer.")
     config = {"schema_version": 1, "name": name, "description": description,
               "profiles": selected, "profile_source": "profiles/catalog.json"}
     profile_doc = render_profile(name, description, selected, catalog)
-    PROFILE_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    profile_output.parent.mkdir(parents=True, exist_ok=True)
     # Validate both destinations before writing; never overwrite existing project config without --force.
-    if PROFILE_OUTPUT.exists() and not force:
+    if profile_output.exists() and not force:
         raise FileExistsError("docs/PROJECT-PROFILE.md existe déjà ; utiliser --force pour le remplacer.")
-    CONFIG.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    CONFIG.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "
+", encoding="utf-8")
     PROFILE_OUTPUT.write_text(profile_doc, encoding="utf-8")
     return config
 

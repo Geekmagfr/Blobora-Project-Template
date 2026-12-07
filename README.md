@@ -37,6 +37,9 @@ Ce dépôt définit une méthode reproductible, indépendante d'un langage, d'un
 | Project Hub | [docs/PROJECT-HUB.md](docs/PROJECT-HUB.md) |
 | Publication du Hub | [docs/HUB-PUBLICATION.md](docs/HUB-PUBLICATION.md) |
 | Workflow de livraison | [docs/WORKFLOW.md](docs/WORKFLOW.md) |
+| Profils spécialisés | [profiles/README.md](profiles/README.md) |
+| Adaptateurs d'agents | [docs/AGENT-ADAPTERS.md](docs/AGENT-ADAPTERS.md) |
+| Audits par écosystème | [docs/ECOSYSTEM-AUDITS.md](docs/ECOSYSTEM-AUDITS.md) |
 | Roadmap | [ROADMAP.md](ROADMAP.md) |
 
 ## Outils locaux
@@ -50,6 +53,15 @@ Prérequis : Python 3.11+. Aucun paquet Python externe requis pour les outils T1
     python3 scripts/blobora.py check
 
 Pour exécuter les contrôles déclarés dans `.blobora.toml`, ajouter explicitement `--execute`. Les rapports sont écrits uniquement sous `.local/`. Voir [docs/LOCAL-TOOLING.md](docs/LOCAL-TOOLING.md).
+
+## Profils spécialisés et initialisation
+
+Lister les domaines disponibles puis initialiser le projet :
+
+    python3 scripts/blobora.py profile list
+    python3 scripts/blobora.py project init --name "Mon projet" --description "Description courte" --profiles android,embedded
+
+Le mode interactif est disponible avec `python3 scripts/blobora.py project init`. Le générateur écrit uniquement `.blobora-project.json` et `docs/PROJECT-PROFILE.md`, refuse les écrasements sans `--force` et ne modifie pas le code existant. Voir [profiles/README.md](profiles/README.md).
 
 ## Project Hub
 

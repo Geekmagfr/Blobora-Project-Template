@@ -47,11 +47,11 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [ ] Revue humaine du site généré et validation sur macOS/Windows.
 
 ## T5 — Profils spécialisés et génération de projet
-- [ ] Profils optionnels : logiciel, web, Android, embarqué, électronique, CAO/3D, infrastructure.
-- [ ] Adaptateurs pour différents agents et environnements.
-- [ ] Assistant de création d'un projet depuis le template.
-- [ ] Audit approfondi des licences et SBOM par écosystème.
-- [ ] Exemples et tests de non-régression du template.
+- [x] Profils optionnels : logiciel, web, Android, embarqué, électronique, CAO/3D, infrastructure.
+- [x] Adaptateurs documentés pour Claude Code, ChatGPT, Copilot et agents AGENTS.md ; contrat commun non dupliqué.
+- [x] Assistant interactif/CLI de création de projet, configuration des profils et génération des consignes actives sans écraser les sources.
+- [x] Guide d'audit licences/dépendances/SBOM par écosystème avec outils facultatifs et limites documentées.
+- [x] Catalogue versionné, tests de validation des profils et de non-écrasement ; validation multi-projets réels reste à effectuer.
 
 ## Principes de livraison
 

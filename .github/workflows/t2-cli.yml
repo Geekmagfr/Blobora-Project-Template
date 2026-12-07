@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - "scripts/blobora.py"
+      - "scripts/profiles.py"
+      - "profiles/**"
+      - ".blobora-project.json"
       - "scripts/hub.py"
       - "scripts/t1.py"
       - "hub/**"
@@ -49,7 +52,7 @@ jobs:
       - name: Install Project Hub generator
         run: python -m pip install -r requirements-hub.txt
       - name: Compile tools
-        run: python -m py_compile scripts/blobora.py scripts/t1.py scripts/hub.py
+        run: python -m py_compile scripts/blobora.py scripts/t1.py scripts/hub.py scripts/profiles.py
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: CLI status
@@ -62,6 +65,12 @@ jobs:
         run: python scripts/blobora.py context AGENTS.md docs/LOCAL-TOOLING.md --output ci/context.md
       - name: Configured checks (simulation)
         run: python scripts/blobora.py check
+      - name: List specialized profiles
+        run: python scripts/blobora.py profile list
+      - name: Validate profile initializer CLI
+        run: python scripts/blobora.py project init --name CI-Smoke --description "CI smoke test" --profiles android,embedded
+      - name: Validate generated profile metadata
+        run: python -c "import json; d=json.load(open('.blobora-project.json')); assert d['profiles']==['android','embedded']"
       - name: T1 registry validation
         run: python scripts/t1.py validate
       - name: Project Hub content validation
