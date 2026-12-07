@@ -9,5 +9,6 @@ nav:
   - Accueil: index.md
   - Présentation: presentation.md
   - Fonctionnalités: features.md
+  - Profils: profiles.md
   - Interface: interface.md
   - Journal: changelog.md

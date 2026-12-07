@@ -1,4 +1,4 @@
-name: T2 local CLI and T4 Project Hub
+name: T2 local CLI, T4 Project Hub and T5 Profiles
 
 on:
   push:
@@ -22,6 +22,9 @@ on:
       - ".github/workflows/t4-project-hub.yml"
   pull_request:
     paths:
+      - "scripts/profiles.py"
+      - "profiles/**"
+      - ".blobora-project.json"
       - "scripts/blobora.py"
       - "scripts/hub.py"
       - "scripts/t1.py"
