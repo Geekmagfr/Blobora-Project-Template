@@ -38,12 +38,12 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [ ] Validation du workflow sur un projet Blobora réel.
 
 ## T4 — Project Hub
-- [ ] Générateur de site statique depuis Markdown.
-- [ ] Thème générique responsive et navigation par public.
-- [ ] Lanceur local : adresse, ouverture navigateur, sortie.
-- [ ] Vérification liens, images et pages manquantes.
-- [ ] Séparation public/interne et contrôle avant publication.
-- [ ] Exemple de publication sur hébergement statique.
+- [x] Générateur statique Markdown via MkDocs, sans base de données.
+- [x] Thème responsive intégré et navigation par public.
+- [x] Lanceur local : adresse, ouverture navigateur, sortie et arrêt propre.
+- [x] Vérification des liens/images et des frontières public/interne.
+- [x] Build public isolé de la documentation interne.
+- [x] Procédure de publication sur hébergement statique, sans déploiement automatique.\n- [ ] Revue humaine du site généré et validation sur macOS/Windows.
 
 ## T5 — Profils spécialisés et génération de projet
 - [ ] Profils optionnels : logiciel, web, Android, embarqué, électronique, CAO/3D, infrastructure.
