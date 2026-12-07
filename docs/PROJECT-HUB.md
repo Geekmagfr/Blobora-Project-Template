@@ -50,3 +50,12 @@ Voir [HUB-PUBLICATION.md](HUB-PUBLICATION.md) pour l'installation, la constructi
 - Employer des états explicites : prévue, en cours, expérimentale, disponible, dépréciée ou retirée.
 - Ne pas présenter une fonction comme disponible sans implémentation et vérification.
 - Préférer les liens vers les documents d'ingénierie de référence à leur duplication.
+
+
+## Identité visuelle et ligne éditoriale
+
+Le socle MkDocs n'impose ni thème graphique ni personnalité éditoriale aux projets dérivés. Chaque projet adapte librement son identité visuelle à sa thématique, sous réserve de préserver lisibilité, accessibilité et performance.
+
+La documentation technique interne conserve un ton formel, précis et professionnel. La vitrine publique peut adopter le ton choisi par le projet : tutoiement, humour, références geek ou culture pop, style institutionnel ou toute autre approche cohérente avec son public.
+
+Les règles détaillées figurent dans [Identité visuelle et ligne éditoriale](HUB-STYLE-AND-EDITORIAL.md).

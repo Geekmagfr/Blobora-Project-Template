@@ -84,3 +84,8 @@ Signaler ce qui a été fait, ce qui ne l'a pas été, les commandes réellement
 En cas de conflit : instructions explicites du mainteneur pour la tâche, règles de sécurité applicables, présent fichier, règles locales plus spécifiques, puis conventions de l'outil. Une règle locale peut préciser le contrat, pas neutraliser ses garde-fous.
 
 `CLAUDE.md`, `CHATGPT.md` et `.github/copilot-instructions.md` sont des points d'entrée, non des copies autonomes.
+
+
+## Project Hub — liberté graphique et éditoriale
+
+Respecter `docs/HUB-STYLE-AND-EDITORIAL.md` : thème et ton de la vitrine libres selon le projet ; documentation technique formelle, précise et professionnelle. Ne pas imposer le thème par défaut du template aux dépôts dérivés.

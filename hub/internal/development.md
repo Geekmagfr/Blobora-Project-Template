@@ -28,3 +28,8 @@ Claude Code, ChatGPT, Copilot et les agents compatibles AGENTS.md utilisent des 
 Les tests unitaires sont dans `tests/`. La CI compile les outils, exécute les tests, valide le catalogue et les métadonnées générées, puis contrôle et construit les deux variantes du Project Hub.
 
 Mettre à jour cette page dans la même tâche que les changements architecturaux significatifs.
+
+
+## Personnalisation du Project Hub
+
+Le projet peut personnaliser le thème, les styles, les composants visuels et le ton de sa vitrine. La documentation technique reste formelle. Voir `docs/HUB-STYLE-AND-EDITORIAL.md` dans le dépôt.

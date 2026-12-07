@@ -14,3 +14,8 @@ Distinguer ce qui est disponible, expérimental, prévu ou abandonné. Ne pas pr
 
 ## Écosystème
 Ajouter les liens utiles : dépôt, communauté, documentation et téléchargements vérifiés.
+
+
+## Identité du site
+
+Choisir une identité visuelle et un ton éditorial adaptés au projet et à son public. La vitrine peut être conviviale, humoristique, geek ou institutionnelle. La documentation technique interne reste formelle et précise. Dans tous les cas, préserver l'accessibilité et présenter fidèlement l'état réel du produit.
