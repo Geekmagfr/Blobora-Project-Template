@@ -52,6 +52,7 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [x] Assistant interactif/CLI de création de projet, configuration des profils et génération des consignes actives sans écraser les sources.
 - [x] Guide d'audit licences/dépendances/SBOM par écosystème avec outils facultatifs et limites documentées.
 - [x] Catalogue versionné, tests de validation des profils et de non-écrasement ; validation multi-projets réels reste à effectuer.
+- [ ] Revue et acceptation de la PR T5 par le mainteneur.
 
 ## Principes de livraison
 
