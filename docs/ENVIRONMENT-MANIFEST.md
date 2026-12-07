@@ -33,7 +33,7 @@ Types de détection :
 
 Un consommateur ne lance jamais une commande arbitraire, un script, un installateur ou une URL déclarés dans ce fichier. Il ne doit pas suivre de lien d'installation automatiquement. Les sondes de version sont choisies dans un registre de confiance maintenu par l'outil local, pas définies librement par le dépôt.
 
-Les chemins `project_file` sont relatifs à la racine du dépôt. Le consommateur doit refuser les chemins absolus, les traversées `..` et toute résolution qui sort du dépôt, y compris via un lien symbolique.
+Les chemins `project_file` sont relatifs à la racine du dépôt. Le consommateur doit refuser les chemins absolus, les traversées `..` et toute résolution qui sort du dépôt, y compris via un lien symbolique. Si un identifiant `version_probe` n'existe pas dans son registre de confiance, le consommateur indique que la version n'a pas pu être vérifiée ; il ne tente pas d'interpréter ou d'exécuter une commande de remplacement.
 
 ## Règles de maintenance par les agents
 
