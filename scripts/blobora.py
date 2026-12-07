@@ -267,6 +267,27 @@ def command_check(args: argparse.Namespace) -> int:
     print("Résultat global : " + ("SUCCÈS" if not failed else "ÉCHEC"))
     return 1 if failed else 0
 
+def command_hub(args: argparse.Namespace) -> int:
+    # Lazy import keeps T1/T2 usable without the optional MkDocs dependency.
+    from hub import build_public, run_hub, validate_hub
+    if args.hub_action == "validate":
+        errors = validate_hub(ROOT)
+        for error in errors:
+            print(f"ERREUR: {error}", file=sys.stderr)
+        if errors:
+            return 1
+        print("Project Hub : liens, images et frontières public/interne OK")
+        return 0
+    if args.hub_action == "build-public":
+        errors = validate_hub(ROOT)
+        if errors:
+            for error in errors:
+                print(f"ERREUR: {error}", file=sys.stderr)
+            return 1
+        return build_public(ROOT)
+    return run_hub(ROOT)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="blobora", description="Outils locaux communs aux projets Blobora.")
     parser.add_argument("--version", action="version", version="Blobora CLI 0.1.0")
@@ -284,6 +305,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-total-bytes", type=int, default=500_000)
     p.add_argument("--output", help="Écrire le paquet sous .local/.")
     p.set_defaults(func=command_context)
+    p = sub.add_parser("hub", help="Lancer, valider ou générer le Project Hub.")
+    hub_actions = p.add_subparsers(dest="hub_action")
+    hub_actions.add_parser("serve", help="Prévisualisation locale interactive.")
+    hub_actions.add_parser("validate", help="Vérifier liens, images et séparation public/interne.")
+    hub_actions.add_parser("build-public", help="Générer le site statique publiable.")
+    p.set_defaults(func=command_hub, hub_action="serve")
     p = sub.add_parser("validate", help="Vérifier JSON et liens Markdown locaux.")
     p.set_defaults(func=command_validate)
     p = sub.add_parser("check", help="Lister ou exécuter les contrôles déclarés.")

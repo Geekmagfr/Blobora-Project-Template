@@ -43,7 +43,8 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [x] Lanceur local : adresse, ouverture navigateur, sortie et arrêt propre.
 - [x] Vérification des liens/images et des frontières public/interne.
 - [x] Build public isolé de la documentation interne.
-- [x] Procédure de publication sur hébergement statique, sans déploiement automatique.\n- [ ] Revue humaine du site généré et validation sur macOS/Windows.
+- [x] Procédure de publication sur hébergement statique, sans déploiement automatique.
+- [ ] Revue humaine du site généré et validation sur macOS/Windows.
 
 ## T5 — Profils spécialisés et génération de projet
 - [ ] Profils optionnels : logiciel, web, Android, embarqué, électronique, CAO/3D, infrastructure.
