@@ -11,3 +11,8 @@ timeout_seconds = 60
 name = "T2 CLI unit tests"
 command = ["python3", "-m", "unittest", "discover", "-s", "tests", "-v"]
 timeout_seconds = 120
+
+[[checks]]
+name = "Project Hub content validation"
+command = ["python3", "scripts/blobora.py", "hub", "validate"]
+timeout_seconds = 60

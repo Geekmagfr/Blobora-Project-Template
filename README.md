@@ -35,6 +35,7 @@ Ce dépôt définit une méthode reproductible, indépendante d'un langage, d'un
 | Outils locaux | [docs/LOCAL-TOOLING.md](docs/LOCAL-TOOLING.md) |
 | Workflow d'ingénierie et modèles | [docs/ENGINEERING-WORKFLOW.md](docs/ENGINEERING-WORKFLOW.md) |
 | Project Hub | [docs/PROJECT-HUB.md](docs/PROJECT-HUB.md) |
+| Publication du Hub | [docs/HUB-PUBLICATION.md](docs/HUB-PUBLICATION.md) |
 | Workflow de livraison | [docs/WORKFLOW.md](docs/WORKFLOW.md) |
 | Roadmap | [ROADMAP.md](ROADMAP.md) |
 
@@ -50,9 +51,23 @@ Prérequis : Python 3.11+. Aucun paquet Python externe requis pour les outils T1
 
 Pour exécuter les contrôles déclarés dans `.blobora.toml`, ajouter explicitement `--execute`. Les rapports sont écrits uniquement sous `.local/`. Voir [docs/LOCAL-TOOLING.md](docs/LOCAL-TOOLING.md).
 
+## Project Hub
+
+Installer la dépendance facultative et lancer la prévisualisation locale :
+
+    python3 -m pip install -r requirements-hub.txt
+    python3 scripts/blobora.py hub
+
+Pour vérifier ou générer uniquement le site publiable :
+
+    python3 scripts/blobora.py hub validate
+    python3 scripts/blobora.py hub build-public
+
+Le build public utilise exclusivement `hub/public/` et sort dans `.local/hub-public/`. Lire [la procédure de publication](docs/HUB-PUBLICATION.md) avant toute mise en ligne.
+
 ## État du template
 
-Ce dépôt formalise les règles et contrats de fonctionnement, puis les implémente par étapes. Une fonctionnalité décrite n'est pas réputée disponible tant qu'un outil fonctionnel et vérifié n'existe pas.
+Une fonctionnalité décrite n'est pas réputée disponible tant qu'un outil fonctionnel et vérifié n'existe pas. Le Project Hub T4 fournit désormais un générateur, un lanceur local, un validateur et un build public séparé.
 
 ## Licence et identité de marque
 

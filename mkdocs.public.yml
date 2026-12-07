@@ -1,0 +1,13 @@
+site_name: Project Hub
+site_description: Présentation et documentation publique du projet.
+docs_dir: hub/public
+site_dir: .local/hub-public
+strict: true
+theme:
+  name: mkdocs
+nav:
+  - Accueil: index.md
+  - Présentation: presentation.md
+  - Fonctionnalités: features.md
+  - Interface: interface.md
+  - Journal: changelog.md

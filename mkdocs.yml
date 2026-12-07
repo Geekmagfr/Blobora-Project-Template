@@ -1,0 +1,18 @@
+site_name: Project Hub — Documentation locale
+site_description: Documentation publique et interne du projet.
+docs_dir: hub
+site_dir: .local/hub-local
+strict: true
+theme:
+  name: mkdocs
+nav:
+  - Accueil: public/index.md
+  - Présentation: public/presentation.md
+  - Fonctionnalités: public/features.md
+  - Interface: public/interface.md
+  - Journal: public/changelog.md
+  - Documentation interne:
+      - Vue d'ensemble: internal/index.md
+      - Installation: internal/installation.md
+      - Exploitation: internal/operations.md
+      - Développement: internal/development.md

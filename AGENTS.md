@@ -59,7 +59,7 @@ Suivre [docs/ENGINEERING-WORKFLOW.md](docs/ENGINEERING-WORKFLOW.md) en adaptant 
 - Ne pas modifier silencieusement une exigence approuvée ; analyser et tracer les impacts.
 - Une ADR acceptée est historique : une décision ultérieure la remplace par une nouvelle ADR.
 - Chaque projet utilise le Project Hub décrit dans [docs/PROJECT-HUB.md](docs/PROJECT-HUB.md). Mettre à jour la documentation dans la même tâche que le changement.
-- Ne jamais documenter comme disponible une fonction non implémentée et vérifiée.
+- Ne jamais documenter comme disponible une fonction non implémentée et vérifiée.\n- Le site local peut contenir des informations internes ; ne jamais publier le build local complet.\n- Le build public doit provenir exclusivement de `mkdocs.public.yml` et de `hub/public/`, puis être revu humainement avant diffusion.
 
 ## 7. Travail par étapes et contrôle humain
 
