@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://blobora.dev/schemas/environment-manifest.schema.json",
+  "$id": "urn:blobora:schemas:environment-manifest:v1",
   "title": "Blobora Environment Manifest",
   "description": "Déclaration non exécutable des composants et outils nécessaires à un projet Blobora.",
   "type": "object",
