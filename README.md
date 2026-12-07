@@ -41,6 +41,6 @@ Ce dépôt définit une méthode reproductible, indépendante d'un langage, d'un
 
 Ce dépôt formalise d'abord les règles et contrats de fonctionnement. Les scripts, le lanceur Project Hub et les profils spécialisés seront ajoutés par étapes, avec tests et validation. Une fonctionnalité décrite n'est pas réputée implémentée tant qu'un outil fonctionnel et vérifié n'existe pas.
 
-## Licence
+## Licence et identité de marque
 
-La licence de ce template doit être choisie explicitement avant toute redistribution sous une licence supposée. Chaque projet dérivé doit faire son propre choix de licence.
+Le code de ce template est distribué sous **GNU Affero General Public License v3 (AGPLv3)** ; voir [LICENSE](LICENSE). Les noms et logos Blobora restent distincts de la licence du code : les forks doivent choisir leur propre nom et leur propre identité visuelle. Voir [TRADEMARKS.md](TRADEMARKS.md).
