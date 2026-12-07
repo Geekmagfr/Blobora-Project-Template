@@ -37,7 +37,7 @@ Ce dépôt définit une méthode reproductible, indépendante d'un langage, d'un
 | Project Hub | [docs/PROJECT-HUB.md](docs/PROJECT-HUB.md) |
 | Publication du Hub | [docs/HUB-PUBLICATION.md](docs/HUB-PUBLICATION.md) |
 | Workflow de livraison | [docs/WORKFLOW.md](docs/WORKFLOW.md) |
-| Profils spécialisés | [profiles/README.md](profiles/README.md) |\n| Manifeste des besoins d'environnement | [docs/ENVIRONMENT-MANIFEST.md](docs/ENVIRONMENT-MANIFEST.md) |
+| Profils spécialisés | [profiles/README.md](profiles/README.md) |\n| Manifeste des besoins d'environnement | [docs/ENVIRONMENT-MANIFEST.md](docs/ENVIRONMENT-MANIFEST.md) |\n| Stratégie de validation continue (CI) | [docs/CI-STRATEGY.md](docs/CI-STRATEGY.md) |
 | Adaptateurs d'agents | [docs/AGENT-ADAPTERS.md](docs/AGENT-ADAPTERS.md) |
 | Audits par écosystème | [docs/ECOSYSTEM-AUDITS.md](docs/ECOSYSTEM-AUDITS.md) |
 | Roadmap | [ROADMAP.md](ROADMAP.md) |
