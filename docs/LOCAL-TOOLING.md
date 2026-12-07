@@ -43,7 +43,7 @@ python3 scripts/blobora.py hub build-public
 ```
 Le Hub et sa procédure de publication sont décrits dans [PROJECT-HUB.md](PROJECT-HUB.md) et [HUB-PUBLICATION.md](HUB-PUBLICATION.md). Les sorties vont dans `.local/`.
 
-## Contrat et sécurité
+## Manifeste d'environnement\n\nChaque dépôt décrit ses besoins directs dans `.blobora-environment.json`. Le format et les règles de maintenance sont définis dans [ENVIRONMENT-MANIFEST.md](ENVIRONMENT-MANIFEST.md). Ce manifeste est une entrée déclarative pour les outils d'inventaire et de diagnostic ; il n'est pas exécuté. Les contrôles configurés dans `.blobora.toml` restent un mécanisme distinct, exécuté uniquement après autorisation explicite.\n\n## Contrat et sécurité
 - Lecture seule par défaut ; toute écriture est explicite et limitée à `.local/`.
 - Les outils T1/T2 n'ont aucun accès réseau implicite.
 - Aucun secret dans arguments, rapports ou logs.
