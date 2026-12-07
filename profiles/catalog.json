@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "id": "software",
+      "title": "Logiciel généraliste",
+      "file": "software.md",
+      "summary": ""
+    },
+    {
+      "id": "web",
+      "title": "Web",
+      "file": "web.md",
+      "summary": ""
+    },
+    {
+      "id": "android",
+      "title": "Android",
+      "file": "android.md",
+      "summary": ""
+    },
+    {
+      "id": "embedded",
+      "title": "Systèmes embarqués",
+      "file": "embedded.md",
+      "summary": ""
+    },
+    {
+      "id": "electronics",
+      "title": "Électronique",
+      "file": "electronics.md",
+      "summary": ""
+    },
+    {
+      "id": "cad3d",
+      "title": "CAO / 3D",
+      "file": "cad3d.md",
+      "summary": ""
+    },
+    {
+      "id": "infrastructure",
+      "title": "Infrastructure",
+      "file": "infrastructure.md",
+      "summary": ""
+    }
+  ]
+}
