@@ -29,11 +29,13 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [ ] Validation multi-plateforme macOS, Linux et Windows par les mainteneurs.
 
 ## T3 — Workflow d'ingénierie
-- [ ] Modèles de besoins, exigences, spécifications et critères d'acceptation.
-- [ ] ADR et revues d'architecture.
-- [ ] Décomposition des tâches et gestion des dépendances.
-- [ ] Stratégie de tests par catégorie de projet.
-- [ ] Templates de PR et revues humaines.
+- [x] Cycle de traçabilité besoin → exigences → spécification → architecture → tâches → tests → revue.
+- [x] Modèles de besoins, exigences, spécifications et critères d'acceptation.
+- [x] Modèle ADR et historique des décisions.
+- [x] Décomposition des tâches, dépendances, risques et critères de fin.
+- [x] Stratégie de tests adaptable aux projets logiciels et non logiciels.
+- [x] Modèle de revue et workflow PR reliant les preuves.
+- [ ] Validation du workflow sur un projet Blobora réel.
 
 ## T4 — Project Hub
 - [ ] Générateur de site statique depuis Markdown.

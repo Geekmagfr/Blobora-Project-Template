@@ -50,9 +50,16 @@ Conserver pour l'agent le travail de compréhension, arbitrage, conception, anal
 - Les commandes de contrôle déclarées dans `.blobora.toml` ne sont exécutées qu'après examen et avec `--execute`.
 - Voir [docs/LOCAL-TOOLING.md](docs/LOCAL-TOOLING.md).
 
-## 6. Documentation vivante
+## 6. Workflow d'ingénierie et documentation
 
-Chaque projet utilise le Project Hub décrit dans [docs/PROJECT-HUB.md](docs/PROJECT-HUB.md). Mettre à jour la documentation dans la même tâche que le changement. Ne jamais documenter comme disponible une fonction non implémentée et vérifiée.
+Suivre [docs/ENGINEERING-WORKFLOW.md](docs/ENGINEERING-WORKFLOW.md) en adaptant la formalisation au risque. Relier besoins, exigences, spécifications, ADR, tâches, tests et revues par des identifiants stables lorsque ces artefacts sont nécessaires.
+
+- Ne pas créer de documents vides pour satisfaire un processus.
+- Distinguer faits, hypothèses, propositions, décisions approuvées et résultats vérifiés.
+- Ne pas modifier silencieusement une exigence approuvée ; analyser et tracer les impacts.
+- Une ADR acceptée est historique : une décision ultérieure la remplace par une nouvelle ADR.
+- Chaque projet utilise le Project Hub décrit dans [docs/PROJECT-HUB.md](docs/PROJECT-HUB.md). Mettre à jour la documentation dans la même tâche que le changement.
+- Ne jamais documenter comme disponible une fonction non implémentée et vérifiée.
 
 ## 7. Travail par étapes et contrôle humain
 
