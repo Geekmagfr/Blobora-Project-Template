@@ -3,7 +3,7 @@ name: T2 local CLI
 on:
   push:
     paths:
-      - "scripts/blobora.py"
+      - "scripts/blobora.py"\n      - "scripts/hub.py"\n      - "hub/**"\n      - "mkdocs*.yml"\n      - "requirements-hub.txt"
       - "scripts/t1.py"
       - "tests/**"
       - ".blobora.toml"
@@ -11,7 +11,7 @@ on:
       - "AGENTS.md"
       - "README.md"
       - "ROADMAP.md"
-      - ".github/workflows/t2-cli.yml"
+      - ".github/workflows/t2-cli.yml"\n      - ".github/workflows/t4-project-hub.yml"
   pull_request:
     paths:
       - "scripts/blobora.py"
