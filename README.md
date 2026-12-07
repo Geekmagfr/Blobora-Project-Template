@@ -18,7 +18,7 @@ Ce dépôt définit une méthode reproductible, indépendante d'un langage, d'un
 
 1. Utiliser **Use this template** pour créer un nouveau dépôt.
 2. Lire [AGENTS.md](AGENTS.md), puis [la gouvernance des agents](docs/AGENT-GOVERNANCE.md).
-3. Adapter les fichiers au projet : nom, objectifs, périmètre, licence, technologies et contraintes.
+3. Adapter les fichiers au projet : nom, objectifs, périmètre, licence, technologies et contraintes, notamment `.blobora-environment.json`.
 4. Rechercher les solutions open source similaires et archiver les résultats pertinents dans `docs/research/`.
 5. Définir exigences, architecture et critères d'acceptation avant l'implémentation.
 6. Maintenir le Project Hub et les dossiers d'exploitation au fil du développement.
@@ -37,7 +37,7 @@ Ce dépôt définit une méthode reproductible, indépendante d'un langage, d'un
 | Project Hub | [docs/PROJECT-HUB.md](docs/PROJECT-HUB.md) |
 | Publication du Hub | [docs/HUB-PUBLICATION.md](docs/HUB-PUBLICATION.md) |
 | Workflow de livraison | [docs/WORKFLOW.md](docs/WORKFLOW.md) |
-| Profils spécialisés | [profiles/README.md](profiles/README.md) |
+| Profils spécialisés | [profiles/README.md](profiles/README.md) |\n| Manifeste des besoins d'environnement | [docs/ENVIRONMENT-MANIFEST.md](docs/ENVIRONMENT-MANIFEST.md) |
 | Adaptateurs d'agents | [docs/AGENT-ADAPTERS.md](docs/AGENT-ADAPTERS.md) |
 | Audits par écosystème | [docs/ECOSYSTEM-AUDITS.md](docs/ECOSYSTEM-AUDITS.md) |
 | Roadmap | [ROADMAP.md](ROADMAP.md) |
