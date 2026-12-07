@@ -1,28 +1,38 @@
-name: T2 local CLI
+name: T2 local CLI and T4 Project Hub
 
 on:
   push:
     paths:
-      - "scripts/blobora.py"\n      - "scripts/hub.py"\n      - "hub/**"\n      - "mkdocs*.yml"\n      - "requirements-hub.txt"
-      - "scripts/t1.py"
-      - "tests/**"
-      - ".blobora.toml"
-      - "docs/**"
-      - "AGENTS.md"
-      - "README.md"
-      - "ROADMAP.md"
-      - ".github/workflows/t2-cli.yml"\n      - ".github/workflows/t4-project-hub.yml"
-  pull_request:
-    paths:
       - "scripts/blobora.py"
+      - "scripts/hub.py"
       - "scripts/t1.py"
+      - "hub/**"
       - "tests/**"
       - ".blobora.toml"
+      - "mkdocs*.yml"
+      - "requirements-hub.txt"
       - "docs/**"
       - "AGENTS.md"
       - "README.md"
       - "ROADMAP.md"
       - ".github/workflows/t2-cli.yml"
+      - ".github/workflows/t4-project-hub.yml"
+  pull_request:
+    paths:
+      - "scripts/blobora.py"
+      - "scripts/hub.py"
+      - "scripts/t1.py"
+      - "hub/**"
+      - "tests/**"
+      - ".blobora.toml"
+      - "mkdocs*.yml"
+      - "requirements-hub.txt"
+      - "docs/**"
+      - "AGENTS.md"
+      - "README.md"
+      - "ROADMAP.md"
+      - ".github/workflows/t2-cli.yml"
+      - ".github/workflows/t4-project-hub.yml"
   workflow_dispatch:
 
 permissions:
@@ -36,8 +46,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install Project Hub generator
+        run: python -m pip install -r requirements-hub.txt
       - name: Compile tools
-        run: python -m py_compile scripts/blobora.py scripts/t1.py
+        run: python -m py_compile scripts/blobora.py scripts/t1.py scripts/hub.py
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: CLI status
@@ -52,3 +64,9 @@ jobs:
         run: python scripts/blobora.py check
       - name: T1 registry validation
         run: python scripts/t1.py validate
+      - name: Project Hub content validation
+        run: python scripts/blobora.py hub validate
+      - name: Build local Project Hub
+        run: python -m mkdocs build --strict --clean --config-file mkdocs.yml
+      - name: Build public Project Hub
+        run: python scripts/blobora.py hub build-public
