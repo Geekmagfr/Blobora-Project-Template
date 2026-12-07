@@ -1,0 +1,13 @@
+# Contrôles locaux exécutables par `python3 scripts/blobora.py check --execute`.
+# Les commandes sont des listes d'arguments (pas de shell). Examiner avant exécution.
+# L'absence de commande dans ce fichier ne désactive pas les tests CI.
+
+[[checks]]
+name = "T1 research registry"
+command = ["python3", "scripts/t1.py", "validate"]
+timeout_seconds = 60
+
+[[checks]]
+name = "T2 CLI unit tests"
+command = ["python3", "-m", "unittest", "discover", "-s", "tests", "-v"]
+timeout_seconds = 120
