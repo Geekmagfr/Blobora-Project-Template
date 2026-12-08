@@ -12,7 +12,7 @@ Le format v1 est défini par [`schemas/validation-catalog.schema.json`](../schem
 
 - Aucun champ de commande, script, argument, shell, installateur ou URL d'exécution.
 - Aucun secret, jeton, chemin personnel ou donnée sensible.
-- Les identifiants de contrôle sont stables, uniques dans le catalogue et indépendants du nom affiché.
+- Les identifiants de contrôle sont stables, uniques dans le catalogue et indépendants du nom affiché. Le schéma JSON ne pouvant pas imposer l'unicité d'une propriété à travers les objets d'un tableau, le consommateur doit vérifier explicitement les doublons.
 - Les références de workflow et de job sont des localisateurs informatifs ; elles ne sont jamais interprétées comme des commandes.
 - Une déclaration ne prouve pas qu'un contrôle s'est exécuté. Seule une preuve provenant du système d'exécution ou une validation manuelle enregistrée peut produire un résultat.
 - Un contrôle absent, inconnu ou sans preuve ne peut jamais être considéré comme réussi.
