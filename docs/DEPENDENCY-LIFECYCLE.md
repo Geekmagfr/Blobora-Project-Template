@@ -42,3 +42,29 @@ Les inventaires complets et rapports détaillés restent accessibles aux mainten
 Une livraison n'est considérée comme contrôlée que si l'inventaire/SBOM correspond à l'artefact, les contrôles de vulnérabilités ont été exécutés, les limites sont visibles, les versions de runtime supportées sont testées, les dépréciations sont corrigées ou font l'objet d'une exception, et les rapports sont liés au commit/artefact. Les changements de dépendances et de runtime sont revus par un humain.
 
 Ce document définit une politique ; il ne rend pas à lui seul ces contrôles disponibles. Chaque dépôt doit les implémenter dans ses workflows et outils adaptés.
+
+
+## Maintenance continue et amélioration technologique
+
+La maintenance ne se limite pas à corriger les vulnérabilités. Elle doit préserver la capacité du projet à évoluer, rester compatible, exploiter les optimisations pertinentes et éviter l'obsolescence.
+
+### Veille et amélioration
+- Suivre les évolutions pertinentes des langages, runtimes, frameworks, dépendances, navigateurs, standards et plateformes de déploiement.
+- Identifier les nouveautés susceptibles d'apporter un bénéfice mesurable : performances, sécurité, accessibilité, sobriété, ergonomie, maintenabilité ou nouvelles capacités (par exemple accélération GPU via WebGPU lorsque le cas d'usage et le support navigateur le justifient).
+- Tenir un radar technologique avec statut : à surveiller, à évaluer, expérimentation, adoption, rejet ou report.
+- Toute proposition d'adoption comporte un cas d'usage, un bénéfice attendu, la compatibilité, les coûts de migration, les risques, les solutions de repli et, si pertinent, un prototype comparatif.
+- Ne pas adopter une technologie uniquement parce qu'elle est récente. Mesurer le bénéfice réel et préserver une amélioration progressive / dégradation élégante pour les environnements non compatibles.
+
+### Automatisation graduée
+Les projets doivent privilégier l'automatisation utile, avec des droits et garde-fous proportionnés au risque :
+
+1. **Surveillance automatique** : veille des avis de sécurité, versions, fins de support et évolutions des plateformes.
+2. **Analyse automatique** : scans, tests, matrices de compatibilité, détection de dépréciations, benchmarks et analyse des changements.
+3. **Préparation automatique** : génération de branches ou pull requests de mise à jour, correctifs mécaniques, rapports de migration et propositions de modernisation.
+4. **Validation automatique** : tests, linters, analyse statique, tests de sécurité, non-régression, tests de performance et vérification de licences.
+5. **Application automatique encadrée** : autorisable par politique pour les mises à jour à faible risque, réversibles et couvertes par des tests fiables. Les changements majeurs, migrations de données, changements d'architecture et opérations de production restent soumis à une approbation explicite.
+
+Chaque dépôt déclare les catégories d'automatisation autorisées. Les exceptions, échecs, résultats incomplets et actions automatisées sont traçables. Un agent ne peut pas approuver seul ses propres changements ni désactiver les contrôles qui les évaluent.
+
+### Continuité de maintenance
+La responsabilité est portée par le projet et son processus de contribution, pas par une personne unique. Les mainteneurs humains conservent la gouvernance et les arbitrages, tandis que CI, bots et agents peuvent assurer la surveillance, le triage, la préparation des PR et les corrections sûres. Les procédures, accès et décisions doivent permettre une reprise par un autre mainteneur.
