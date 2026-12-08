@@ -89,6 +89,7 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [ ] Vérifier en CI la couverture réelle, les formats détectés et le comportement en cas d'échec du scanner.
 - [ ] Documenter les limites du scan et les réglages GitHub qui exigent une intervention administrative.
 - [ ] Évaluer la détection de secrets et la génération de SBOM selon les artefacts effectivement distribués.
+- [ ] Évaluer en parallèle Zensical, successeur de Material for MkDocs, et décider avant la fin de vie annoncée du 5 mai 2027.
 
 ## T10 — API et interopérabilité
 
