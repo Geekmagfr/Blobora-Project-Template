@@ -43,6 +43,29 @@ L'agent évalue leur pertinence et documente les exclusions justifiées :
 
 La couverture de code est un indicateur, pas une preuve suffisante de qualité. Les seuils ne sont introduits que s'ils sont justifiés et stables.
 
+## 4 bis. Politique pour les changements documentaires
+
+Une PR documentaire mérite des validations automatisées, mais pas nécessairement la suite de tests du logiciel. La CI doit apporter une preuve proportionnée au contenu réellement modifié.
+
+| Nature du changement | Contrôles automatisés recommandés | Revue humaine |
+|---|---|---|
+| Texte/Markdown simple | structure et syntaxe Markdown, liens et ancres internes, références locales | relecture éditoriale selon le contexte |
+| Documentation générée ou site documentaire | contrôles précédents, build strict du site, détection des avertissements pertinents | revue du rendu lorsque celui-ci change |
+| Exemples de code ou commandes | contrôles documentaires + validation/exécution ciblée des exemples sûrs et reproductibles | vérifier que les exemples sont adaptés et non dangereux |
+| JSON, YAML, manifestes, schémas ou extraits de configuration | parseur, schéma, cohérence avec les contrats et fichiers réels | revue des changements de contrat ou de comportement |
+| ADR, architecture, sécurité, exigences, migration ou procédures normatives | liens, structure, cohérence des références et contrôles ciblés des artefacts associés | obligatoire pour les décisions, risques et approbations relevant du mainteneur |
+| PR mixte documentation + code/configuration | contrôles documentaires et suite technique correspondant aux fichiers et risques modifiés | revue technique et documentaire |
+
+### Règles d'application
+
+- Une modification exclusivement rédactionnelle ne déclenche pas automatiquement compilation, tests unitaires, tests d'intégration ou matrices de plateformes.
+- Une modification documentaire qui décrit ou contient un contrat machine-readable doit valider ce contrat ; la qualifier de « documentation seule » ne dispense pas de contrôler ses effets.
+- Les exemples annoncés comme testés doivent être exécutés dans un environnement contrôlé, ou explicitement signalés comme non exécutés.
+- Une CI documentaire légère peut être un workflow séparé. Les filtres `paths`/`paths-ignore` doivent être conçus avec les protections de branche : ne pas laisser un check requis bloqué parce que son workflow n'a pas démarré. Utiliser un check agrégé fiable ou une stratégie équivalente documentée.
+- Les liens externes peuvent être instables, soumis à authentification ou limités en débit. Les contrôles doivent distinguer liens internes cassés et indisponibilité externe transitoire, avec des règles de retry/exception explicites plutôt que des faux échecs permanents.
+- Une validation automatique de style ou d'orthographe est facultative ; elle ne doit pas bloquer une PR sur des préférences éditoriales non définies.
+- Pour une documentation normative, la CI vérifie la forme et les références, pas la vérité du contenu ni l'approbation de l'ADR. La revue humaine reste nécessaire.
+
 ## 5. Règles de conception des workflows
 
 - Déclencher les contrôles sur les événements nécessaires (pull_request, push, workflow_dispatch, schedule) et filtrer les chemins sans créer d'angle mort.
