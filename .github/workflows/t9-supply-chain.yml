@@ -1,17 +1,8 @@
 name: T9 supply-chain security
 
 on:
+  # Run on every PR: the repository is small and this avoids security-check gaps from path filters.
   pull_request:
-    paths:
-      - "**/requirements*.txt"
-      - "**/pyproject.toml"
-      - "**/Pipfile*"
-      - "**/poetry.lock"
-      - "**/uv.lock"
-      - "**/package.json"
-      - "**/*lock*"
-      - ".github/dependabot.yml"
-      - ".github/workflows/t9-supply-chain.yml"
   push:
     branches:
       - main
