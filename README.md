@@ -45,6 +45,7 @@ Ce dépôt définit une méthode reproductible, indépendante d'un langage, d'un
 | Schéma du catalogue de validations | [schemas/validation-catalog.schema.json](schemas/validation-catalog.schema.json) |
 | Adaptateurs d'agents | [docs/AGENT-ADAPTERS.md](docs/AGENT-ADAPTERS.md) |
 | Audits par écosystème | [docs/ECOSYSTEM-AUDITS.md](docs/ECOSYSTEM-AUDITS.md) |
+| Sécurité et cycle de vie des composants | [docs/DEPENDENCY-LIFECYCLE.md](docs/DEPENDENCY-LIFECYCLE.md) |
 | Roadmap | [ROADMAP.md](ROADMAP.md) |
 
 ## Outils locaux
