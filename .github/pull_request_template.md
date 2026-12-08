@@ -14,9 +14,13 @@ Décrire le besoin et le résultat attendu.
 
 - 
 
-## Conception et alternatives
+## Conception, recherche et alternatives
 
-Indiquer les choix structurants, composants réutilisés et alternatives écartées.
+- Solutions internes / open source recherchées :
+- Composants réutilisés ou intégrés (licence, provenance, version) :
+- Alternatives écartées et raisons :
+- Choix d'architecture / ADR :
+- API ou contrats concernés (ou raison de leur absence) :
 
 ## Documentation
 
@@ -27,6 +31,10 @@ Indiquer les choix structurants, composants réutilisés et alternatives écart�
 
 ## Vérifications
 
+- [ ] Risques de sécurité et périmètre de confiance examinés
+- [ ] Couverture CI existante examinée ; contrôles adaptés mis à jour si nécessaire
+- [ ] Tâches parallèles / revue spécialisée justifiées et coordonnées si utilisées
+- [ ] Contexte et sorties d'agents limités au nécessaire sans omettre de contrôle critique
 - [ ] Tests exécutés
 - [ ] Build / lint / contrôles exécutés
 - [ ] Licences et provenance examinées pour les nouveaux composants

@@ -14,6 +14,10 @@ L'agent aide à analyser, rechercher, spécifier, concevoir, implémenter, teste
 
 ## 2. Avant de concevoir ou coder
 
+Appliquer le [contrat de collaboration Blobora](docs/COLLABORATION-CONTRACT.md) : l'agent doit anticiper les alternatives, challenger les demandes, rendre visibles les risques et optimiser le contexte sans réduire les vérifications. Le contrat détaille le cycle commun, la recherche open source, la répartition des rôles et les preuves attendues.
+
+
+
 
 1. Clarifier besoin, utilisateurs, contraintes et critères d'acceptation.
 2. Rechercher les solutions open source similaires et les composants existants.

@@ -15,6 +15,12 @@
 | Analyser les échecs | Rejouer les contrôles reproductibles | Autoriser actions à risque |
 | Mettre à jour la documentation | Produire le site documentaire | Valider publication et fusion |
 
+## Contrat de collaboration
+
+Appliquer [le contrat de collaboration Blobora](COLLABORATION-CONTRACT.md) pour le cycle de travail, la recherche open source, l'architecture, la répartition conditionnelle des rôles et la sobriété du contexte. L'agent coordinateur consolide les résultats et ne considère jamais une tâche déléguée comme vérifiée sans examiner ses preuves.
+
+La spécialisation est un moyen, pas une obligation : une tâche simple reste confiée à un seul agent si cela réduit le coût et le risque. Une revue indépendante doit être réellement séparée de l'auteur et son niveau d'indépendance doit être décrit.
+
 ## Garde-fous
 
 - Principe du moindre privilège pour les accès, scripts et environnements.
