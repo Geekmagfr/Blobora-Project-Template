@@ -82,6 +82,16 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [ ] Séparer les crédits publics des détails opérationnels internes (versions, vulnérabilités, chemins et rapports).
 - [ ] Expérimenter le dispositif sur Blobora Portal et au moins un autre dépôt avant généralisation.
 
+## T10 — API et interopérabilité
+
+- [ ] Valider la spécification transversale : réflexion API systématique, création conditionnelle et autonomie des projets.
+- [ ] Intégrer les règles de qualification des API consommées, exposées et contrats internes dans le contrat commun des agents et les modèles d'ingénierie.
+- [ ] Définir un inventaire de projet proportionné, sans doublonner les manifestes d'environnement, lockfiles ou SBOM.
+- [ ] Définir les conventions de contrats, documentation, versionnement, dépréciation et tests adaptées aux protocoles retenus.
+- [ ] Définir les exigences de sécurité, confidentialité, secrets, quotas, coûts, disponibilité et modes dégradés.
+- [ ] Expérimenter sur plusieurs projets Blobora de natures différentes et vérifier l'autonomie hors Portal.
+- [ ] Décider sur preuves si un catalogue transversal ou une intégration Portal apporte une valeur réelle.
+
 ## Principes de livraison
 
 - Ne pas marquer une capacité comme terminée sur la seule base de sa documentation.

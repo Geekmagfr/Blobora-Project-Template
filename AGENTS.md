@@ -56,6 +56,23 @@ Ne jamais copier du code, des textes, des ressources ou des conceptions protég�
 
 Privilégier lorsque le besoin le justifie : paramétrique, générique, modulaire, réutilisable, interopérable, testable et observable. Ne pas créer de framework, couche d'abstraction ou système de plugins sans besoin démontré.
 
+### Réflexion API et interopérabilité
+
+Pour toute nouvelle fonctionnalité significative, intégration ou évolution d'architecture, appliquer [API & interopérabilité](docs/API-INTEROPERABILITY.md).
+
+- Examiner systématiquement les API et protocoles externes susceptibles de répondre au besoin.
+- Évaluer si les capacités développées doivent être exposées à d'autres consommateurs.
+- Définir des contrats internes explicites lorsque cela réduit réellement le couplage.
+- Distinguer réflexion obligatoire et création facultative : ne pas créer d'API, de service réseau ou d'abstraction sans bénéfice démontré.
+- Choisir le protocole selon le cas d'usage ; REST n'est pas universel.
+- Isoler les fournisseurs tiers derrière des adaptateurs proportionnés.
+- Documenter les API consommées/exposées, les versions, dépendances, limites, données et responsabilités.
+- Intégrer sécurité, confidentialité, secrets, quotas, modes dégradés, tests de contrat et cycle de vie.
+- Ne jamais inventer une capacité, une route, un scope ou une garantie d'un fournisseur ; vérifier la documentation officielle.
+- Ne jamais publier un endpoint, ouvrir un accès public, créer des identifiants ou engager une dépense fournisseur sans autorisation explicite.
+
+Une absence d'API retenue doit pouvoir être justifiée brièvement dans la spécification ou la décision concernée. L'inventaire et le niveau de formalisation restent proportionnés à la complexité et au risque.
+
 ## 4. Qualité et sécurité
 
 - Définir les critères d'acceptation avant l'implémentation.

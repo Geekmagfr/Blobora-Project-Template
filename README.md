@@ -46,6 +46,7 @@ Ce dépôt définit une méthode reproductible, indépendante d'un langage, d'un
 | Adaptateurs d'agents | [docs/AGENT-ADAPTERS.md](docs/AGENT-ADAPTERS.md) |
 | Audits par écosystème | [docs/ECOSYSTEM-AUDITS.md](docs/ECOSYSTEM-AUDITS.md) |
 | Sécurité et cycle de vie des composants | [docs/DEPENDENCY-LIFECYCLE.md](docs/DEPENDENCY-LIFECYCLE.md) |
+| API et interopérabilité | [docs/API-INTEROPERABILITY.md](docs/API-INTEROPERABILITY.md) |
 | Roadmap | [ROADMAP.md](ROADMAP.md) |
 
 ## Outils locaux
