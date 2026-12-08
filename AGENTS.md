@@ -14,7 +14,16 @@ L'agent aide à analyser, rechercher, spécifier, concevoir, implémenter, teste
 
 ## 2. Avant de concevoir ou coder
 
-## 2 bis. Qualification architecturale et choix du dépôt
+
+1. Clarifier besoin, utilisateurs, contraintes et critères d'acceptation.
+2. Rechercher les solutions open source similaires et les composants existants.
+3. Archiver les résultats pertinents avec leurs liens dans `docs/research/`.
+4. N'étudier les équivalents propriétaires/non libres que sur demande explicite.
+5. Évaluer licences, provenance, maintenance, sécurité, dépendances et compatibilité.
+6. Comparer : réutiliser, intégrer, adapter, s'inspirer sans copier, développer ou écarter.
+7. Documenter les décisions structurantes dans une ADR avant de figer l'architecture.
+
+### Qualification architecturale préalable
 
 Avant toute réalisation issue d'une idée, d'un backlog ou d'une demande de nouvelle capacité, qualifier le besoin et déterminer son emplacement. Le dépôt courant n'est jamais présumé être le dépôt de destination.
 
@@ -40,14 +49,6 @@ Avant de coder, consigner la classification, les dépôts concernés, les altern
 
 L'agent peut choisir seul un emplacement évident à faible impact et documenter son choix. Il doit demander validation avant de créer un nouveau dépôt, de déplacer un projet existant, d'introduire une dépendance forte entre projets, de modifier un contrat public ou de prendre une décision structurante difficilement réversible. Une autorisation explicite du mainteneur pour une tâche donnée prévaut dans son périmètre.
 
-
-1. Clarifier besoin, utilisateurs, contraintes et critères d'acceptation.
-2. Rechercher les solutions open source similaires et les composants existants.
-3. Archiver les résultats pertinents avec leurs liens dans `docs/research/`.
-4. N'étudier les équivalents propriétaires/non libres que sur demande explicite.
-5. Évaluer licences, provenance, maintenance, sécurité, dépendances et compatibilité.
-6. Comparer : réutiliser, intégrer, adapter, s'inspirer sans copier, développer ou écarter.
-7. Documenter les décisions structurantes dans une ADR avant de figer l'architecture.
 
 Ne jamais copier du code, des textes, des ressources ou des conceptions protégées en prétendant qu'une réécriture superficielle les rend libres.
 
