@@ -84,12 +84,14 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 
 ### T9.1 — Premier socle automatisé du template
 
-- [ ] Configurer Dependabot pour les dépendances Python et les actions GitHub.
-- [ ] Ajouter un scan OSV des manifestes et lockfiles reconnus, sur PR, push pertinent et planification.
-- [ ] Vérifier en CI la couverture réelle, les formats détectés et le comportement en cas d'échec du scanner.
-- [ ] Documenter les limites du scan et les réglages GitHub qui exigent une intervention administrative.
-- [ ] Évaluer la détection de secrets et la génération de SBOM selon les artefacts effectivement distribués.
-- [ ] Évaluer en parallèle Zensical, successeur de Material for MkDocs, et décider avant la fin de vie annoncée du 5 mai 2027.
+- [x] Configurer Dependabot pour les dépendances Python et les actions GitHub.
+- [x] Ajouter un scan OSV des manifestes et lockfiles reconnus, sur chaque PR, push, planification et déclenchement manuel.
+- [x] Vérifier en CI la couverture effective sur le manifeste Python présent et le comportement en cas d'alerte.
+- [x] Documenter les limites du scan et les réglages GitHub qui exigent une intervention administrative.
+- [x] Déployer et vérifier le scan automatisé des secrets sur l'historique Git complet.
+- [ ] Définir la génération de SBOM par artefact lors de la première livraison distribuée.
+- [x] Mettre en place et valider les builds stricts MkDocs/Zensical et la parité initiale des routes HTML.
+- [ ] Effectuer une revue visuelle et fonctionnelle humaine, puis décider avant la fin de vie annoncée du 5 mai 2027.
 
 ## T10 — API et interopérabilité
 
