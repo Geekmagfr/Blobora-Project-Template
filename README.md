@@ -29,6 +29,7 @@ Ce dépôt définit une méthode reproductible, indépendante d'un langage, d'un
 |---|---|
 | Règles normatives des agents | [AGENTS.md](AGENTS.md) |
 | Principes de conception | [docs/PRINCIPLES.md](docs/PRINCIPLES.md) |
+| Qualification architecturale et choix du dépôt | [docs/ARCHITECTURE-PLACEMENT.md](docs/ARCHITECTURE-PLACEMENT.md) |
 | Gouvernance IA | [docs/AGENT-GOVERNANCE.md](docs/AGENT-GOVERNANCE.md) |
 | Recherche et archivage | [docs/RESEARCH-AND-REUSE.md](docs/RESEARCH-AND-REUSE.md) |
 | Licences et provenance | [docs/LICENSING.md](docs/LICENSING.md) |
