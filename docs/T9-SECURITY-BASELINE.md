@@ -15,7 +15,9 @@ Le dépôt fournit des outils Python principalement fondés sur la bibliothèque
 
 La première exécution réelle d'OSV-Scanner a analysé `requirements-hub.txt` et signalé sept avis affectant quatre paquets, dont un avis critique (CVSS 9.1) sur `certifi`. Les paquets signalés étaient `mkdocs-material`, `certifi`, `idna` et `pymdown-extensions`.
 
-La version de Material pour MkDocs a été mise à jour de `9.6.14` à `9.8.2` dans cette PR. Cette version amont relève les versions minimales de plusieurs dépendances Python vulnérables. Le contrôle OSV doit être rejoué pour vérifier que la résolution transitive du manifeste est effectivement assainie ; aucune correction n'est considérée comme acquise avant ce résultat.
+La version de Material pour MkDocs a été mise à jour de `9.6.14` à `9.8.2` dans cette PR. Cette version amont relève les versions minimales de plusieurs dépendances Python vulnérables. Une seconde exécution a confirmé la disparition des alertes Material et PyMdown, mais a encore signalé deux dépendances transitives : `certifi` (CVSS 9.1) et `idna` (CVSS 6.9).
+
+Des planchers de sécurité explicites ont donc été ajoutés dans `requirements-hub.txt` : `certifi>=2026.10.18` et `idna>=3.15,<4`. Ils restent déclarés dans le fichier d'installation pour que l'analyse OSV et l'environnement réellement installé partagent les mêmes contraintes. La dernière exécution OSV doit confirmer leur résolution ; tant qu'elle n'est pas terminée avec succès, le socle n'est pas considéré comme validé.
 
 Références de l'alerte :
 - [PYSEC-2026-4320 — certifi](https://osv.dev/vulnerability/PYSEC-2026-4320) : vulnérabilité critique liée à des autorités de certification compromises ; correctif à partir de certifi 2026.10.18.
