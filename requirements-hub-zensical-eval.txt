@@ -1,0 +1,3 @@
+# Évaluation isolée de Zensical ; ne remplace pas encore Material for MkDocs.
+# Version beta figée pour des comparaisons reproductibles.
+zensical==0.1.5
