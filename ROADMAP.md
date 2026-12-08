@@ -69,6 +69,19 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [ ] Valider l'adoption de la directive dans plusieurs dépôts Blobora existants.
 - [ ] Vérifier que les agents distinguent correctement autonomie fonctionnelle, intégration Portal et statut officiel sur des cas réels.
 
+
+## T9 — Sécurité et cycle de vie des composants tiers
+- [ ] Définir un inventaire exhaustif des dépendances directes, transitives, optionnelles, embarquées et des runtimes.
+- [ ] Définir une SBOM par livraison (CycloneDX ou SPDX), avec provenance, versions, licences et limites de couverture.
+- [ ] Normaliser les contrôles de vulnérabilités, leur fréquence, la sévérité, les seuils et le traitement des faux positifs / risques acceptés.
+- [ ] Définir le suivi du cycle de vie : versions supportées, fin de vie, mises à jour disponibles, compatibilité et migrations majeures.
+- [ ] Exiger une stratégie de compatibilité des runtimes et plateformes, incluant les nouvelles versions et les versions en fin de vie.
+- [ ] Détecter les API et fonctions dépréciées, leur remplacement recommandé et leur suppression avant retrait du runtime.
+- [ ] Formaliser le rôle du mainteneur : arbitrage des mises à niveau, revue des changements incompatibles, tests et validation des migrations.
+- [ ] Définir les contrats de déclaration des composants et les rapports machine-readable consommables par les outils d'administration.
+- [ ] Séparer les crédits publics des détails opérationnels internes (versions, vulnérabilités, chemins et rapports).
+- [ ] Expérimenter le dispositif sur Blobora Portal et au moins un autre dépôt avant généralisation.
+
 ## Principes de livraison
 
 - Ne pas marquer une capacité comme terminée sur la seule base de sa documentation.
