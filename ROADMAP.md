@@ -61,6 +61,13 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [ ] Définir la distinction entre résultats automatisés, ignorés, non applicables et validations manuelles.
 - [ ] Expérimenter l'adoption sur plusieurs dépôts Blobora avant de définir un éventuel manifeste machine-readable.
 
+## T8 — Gouvernance architecturale et frontières entre projets
+- [x] Définir les critères de choix entre cœur de plateforme, module natif, projet indépendant, adaptateur externe et intégration d'un tiers.
+- [x] Rendre la qualification architecturale préalable obligatoire dans le contrat commun des agents.
+- [x] Intégrer cette étape au workflow d'ingénierie et documenter les cas où l'accord du mainteneur est requis.
+- [ ] Valider l'adoption de la directive dans plusieurs dépôts Blobora existants.
+- [ ] Vérifier que les agents distinguent correctement autonomie fonctionnelle, intégration Portal et statut officiel sur des cas réels.
+
 ## Principes de livraison
 
 - Ne pas marquer une capacité comme terminée sur la seule base de sa documentation.
