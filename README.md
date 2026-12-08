@@ -32,6 +32,8 @@ Ce dépôt définit une méthode reproductible, indépendante d'un langage, d'un
 | Qualification architecturale et choix du dépôt | [docs/ARCHITECTURE-PLACEMENT.md](docs/ARCHITECTURE-PLACEMENT.md) |
 | Gouvernance IA | [docs/AGENT-GOVERNANCE.md](docs/AGENT-GOVERNANCE.md) |
 | Recherche et archivage | [docs/RESEARCH-AND-REUSE.md](docs/RESEARCH-AND-REUSE.md) |
+| Mémoire des idées, de la veille et des décisions | [docs/IDEAS-AND-KNOWLEDGE.md](docs/IDEAS-AND-KNOWLEDGE.md) |
+| Modèle de registre des idées | [docs/IDEAS-REGISTER-TEMPLATE.md](docs/IDEAS-REGISTER-TEMPLATE.md) |
 | Licences et provenance | [docs/LICENSING.md](docs/LICENSING.md) |
 | Outils locaux | [docs/LOCAL-TOOLING.md](docs/LOCAL-TOOLING.md) |
 | Workflow d'ingénierie et modèles | [docs/ENGINEERING-WORKFLOW.md](docs/ENGINEERING-WORKFLOW.md) |

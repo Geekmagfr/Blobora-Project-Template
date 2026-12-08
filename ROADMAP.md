@@ -92,6 +92,15 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [ ] Expérimenter sur plusieurs projets Blobora de natures différentes et vérifier l'autonomie hors Portal.
 - [ ] Décider sur preuves si un catalogue transversal ou une intégration Portal apporte une valeur réelle.
 
+## T11 — Mémoire des idées, veille et enseignements
+
+- [x] Définir les trois catégories complémentaires : idées/besoins, veille/ressources open source, décisions/enseignements.
+- [x] Formaliser la provenance, l'attribution et la distinction entre proposition, fait et décision approuvée.
+- [x] Définir les liens entre registre d'idées, fiches de recherche, ADR, spécifications, jalons et PR sans duplication.
+- [x] Fournir un modèle de registre réutilisable et intégrer les règles au contrat commun des agents.
+- [ ] Valider le dispositif sur Blobora Portal et un autre dépôt existant.
+- [ ] Définir les besoins éventuels d'indexation ou d'automatisation après retour d'expérience.
+
 ## Principes de livraison
 
 - Ne pas marquer une capacité comme terminée sur la seule base de sa documentation.

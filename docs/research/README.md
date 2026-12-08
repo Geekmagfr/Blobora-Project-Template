@@ -1,6 +1,6 @@
 # Registre des recherches
 
-Ce répertoire conserve la mémoire des recherches d'existant et des décisions de réutilisation.
+Ce répertoire conserve la mémoire des recherches d'existant et des décisions de réutilisation. Il complète le registre des idées du projet (voir [Gouvernance de la mémoire des idées et des connaissances](../IDEAS-AND-KNOWLEDGE.md)).
 
 - projects/ : fiches individuelles des projets et composants étudiés.
 - reports/ : synthèses datées d'un état de l'art ou d'une comparaison.
@@ -19,6 +19,7 @@ Ce répertoire conserve la mémoire des recherches d'existant et des décisions 
 - Refaire une vérification avant toute intégration effective.
 - Distinguer les projets simplement étudiés des composants réellement intégrés : seul le second cas entre dans le registre tiers.
 - Ne jamais transformer une détection automatisée en autorisation juridique.
+- Relier la fiche détaillée à l'entrée correspondante du registre des idées/ressources, si le projet en maintient un.
 
 ## Commandes locales
 
