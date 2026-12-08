@@ -82,6 +82,14 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [ ] Séparer les crédits publics des détails opérationnels internes (versions, vulnérabilités, chemins et rapports).
 - [ ] Expérimenter le dispositif sur Blobora Portal et au moins un autre dépôt avant généralisation.
 
+### T9.1 — Premier socle automatisé du template
+
+- [ ] Configurer Dependabot pour les dépendances Python et les actions GitHub.
+- [ ] Ajouter un scan OSV des manifestes et lockfiles reconnus, sur PR, push pertinent et planification.
+- [ ] Vérifier en CI la couverture réelle, les formats détectés et le comportement en cas d'échec du scanner.
+- [ ] Documenter les limites du scan et les réglages GitHub qui exigent une intervention administrative.
+- [ ] Évaluer la détection de secrets et la génération de SBOM selon les artefacts effectivement distribués.
+
 ## T10 — API et interopérabilité
 
 - [ ] Valider la spécification transversale : réflexion API systématique, création conditionnelle et autonomie des projets.
