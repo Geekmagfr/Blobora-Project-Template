@@ -1,6 +1,5 @@
 """Tests structurels du catalogue déclaratif de validations CI-03."""
 import json
-import re
 import unittest
 from pathlib import Path
 
