@@ -2,3 +2,7 @@
 # Material for MkDocs est en maintenance jusqu'au 5 mai 2027 ; évaluer Zensical avant cette échéance.
 mkdocs==1.6.1
 mkdocs-material==9.8.2
+
+# Planchers de sécurité pour les dépendances transitives de l'outillage documentaire.
+certifi>=2026.10.18
+idna>=3.15,<4
