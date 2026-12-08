@@ -15,28 +15,64 @@ on:
       - "README.md"
       - "ROADMAP.md"
       - ".github/workflows/t4-project-hub.yml"
+      - ".github/workflows/**"
   pull_request:
-    paths:
-      - "hub/**"
-      - "scripts/hub.py"
-      - "scripts/blobora.py"
-      - "tests/**"
-      - "mkdocs*.yml"
-      - "requirements-hub.txt"
-      - "docs/PROJECT-HUB.md"
-      - "docs/HUB-PUBLICATION.md"
-      - "AGENTS.md"
-      - "README.md"
-      - "ROADMAP.md"
-      - ".github/workflows/t4-project-hub.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  project-hub:
+  changes:
+    name: Qualification des changements Project Hub
     runs-on: ubuntu-latest
+    outputs:
+      app_changed: ${{ steps.classify.outputs.app_changed }}
+      docs_changed: ${{ steps.classify.outputs.docs_changed }}
+      workflow_changed: ${{ steps.classify.outputs.workflow_changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: classify
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            base="${{ github.event.pull_request.base.sha }}"
+            head="${{ github.event.pull_request.head.sha }}"
+          elif [[ "${{ github.event_name }}" == "push" ]]; then
+            base="${{ github.event.before }}"
+            head="${{ github.sha }}"
+          else
+            base=""
+            head="${{ github.sha }}"
+          fi
+          if [[ -z "$base" || "$base" =~ ^0+$ ]]; then
+            files="$(git ls-files)"
+          else
+            files="$(git diff --name-only "$base" "$head")"
+          fi
+          app=false
+          docs=false
+          workflow=false
+          while IFS= read -r file; do
+            [[ -z "$file" ]] && continue
+            case "$file" in
+              .github/workflows/*.yml|.github/workflows/*.yaml) workflow=true ;;
+              hub/**|docs/**|mkdocs*.yml|requirements-hub.txt|AGENTS.md|README.md|ROADMAP.md|CLAUDE.md|CHATGPT.md|.github/copilot-instructions.md) docs=true ;;
+              *) app=true ;;
+            esac
+          done <<< "$files"
+          if [[ -z "$files" ]]; then app=true; fi
+          echo "app_changed=$app" >> "$GITHUB_OUTPUT"
+          echo "docs_changed=$docs" >> "$GITHUB_OUTPUT"
+          echo "workflow_changed=$workflow" >> "$GITHUB_OUTPUT"
+
+  project-hub-tests:
+    needs: changes
+    if: needs.changes.outputs.app_changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -54,3 +90,40 @@ jobs:
         run: python -m mkdocs build --strict --clean --config-file mkdocs.yml
       - name: Build public site
         run: python scripts/blobora.py hub build-public
+
+  project-hub-docs:
+    needs: changes
+    if: needs.changes.outputs.docs_changed == 'true' && needs.changes.outputs.app_changed != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install static site generator
+        run: python -m pip install -r requirements-hub.txt
+      - name: Compile documentation tooling
+        run: python -m py_compile scripts/blobora.py scripts/hub.py
+      - name: Validate Project Hub content boundaries
+        run: python scripts/blobora.py hub validate
+      - name: Build local preview
+        run: python -m mkdocs build --strict --clean --config-file mkdocs.yml
+      - name: Build public site
+        run: python scripts/blobora.py hub build-public
+
+  workflow-validation:
+    name: Validation syntaxique des workflows
+    needs: changes
+    if: needs.changes.outputs.workflow_changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analyser les workflows YAML
+        shell: bash
+        run: |
+          for workflow in .github/workflows/*.yml .github/workflows/*.yaml; do
+            [[ -f "$workflow" ]] || continue
+            ruby -e 'require "yaml"; YAML.parse_file(ARGV.fetch(0))' "$workflow"
+          done
