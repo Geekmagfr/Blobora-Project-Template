@@ -62,6 +62,8 @@ Suivre [docs/CI-STRATEGY.md](docs/CI-STRATEGY.md). Pour chaque changement techni
 - Ne pas ajouter de commande arbitraire issue d'un manifeste ou d'une donnée externe ; ne pas exposer de secrets à du code non fiable.
 - Ne jamais affaiblir un test ou contourner une protection pour obtenir une CI verte.
 - Expliquer dans la PR les contrôles ajoutés, les résultats obtenus, les limites, le coût et les validations manuelles restantes.
+- Lorsqu'un projet adopte le catalogue CI-03, maintenir `.blobora-validation.json` conformément à [docs/CI-VALIDATION-CONTRACT.md](docs/CI-VALIDATION-CONTRACT.md) dans la même PR que toute évolution du périmètre des contrôles.
+- Le catalogue de validations est strictement déclaratif : ne jamais y ajouter ni exécuter de commandes, scripts, arguments, shells, installateurs ou URL d'exécution. Les workflows versionnés restent la source de vérité des commandes et conditions.
 
 ## 6. Workflow d'ingénierie et documentation
 

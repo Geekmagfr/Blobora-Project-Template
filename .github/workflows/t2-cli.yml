@@ -6,6 +6,8 @@ on:
       - "scripts/blobora.py"
       - "scripts/profiles.py"
       - "profiles/**"
+      - "schemas/**"
+      - "examples/**"
       - ".blobora-project.json"
       - "scripts/hub.py"
       - "scripts/t1.py"
@@ -27,6 +29,8 @@ on:
     paths:
       - "scripts/profiles.py"
       - "profiles/**"
+      - "schemas/**"
+      - "examples/**"
       - ".blobora-project.json"
       - "scripts/blobora.py"
       - "scripts/hub.py"

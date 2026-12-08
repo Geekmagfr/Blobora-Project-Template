@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "project": "Example Blobora project",
+  "description": "Illustration des contrôles automatisés et manuels ; les noms de workflow/job sont des références, pas des commandes.",
+  "checks": [
+    {
+      "id": "php-unit",
+      "name": "Tests unitaires PHP",
+      "description": "Exécuter la suite PHPUnit du projet.",
+      "category": "tests",
+      "level": "pr_full",
+      "gate": "blocking",
+      "required": true,
+      "platforms": [
+        "linux"
+      ],
+      "execution": {
+        "mode": "github_actions",
+        "workflow_file": ".github/workflows/ci.yml",
+        "job_name": "Tests et analyse"
+      }
+    },
+    {
+      "id": "dependency-audit",
+      "name": "Audit des dépendances",
+      "description": "Analyser les dépendances directes et transitives selon la politique du projet.",
+      "category": "security",
+      "level": "pr_full",
+      "gate": "advisory",
+      "required": true,
+      "platforms": [
+        "linux"
+      ],
+      "execution": {
+        "mode": "github_actions",
+        "workflow_file": ".github/workflows/ci.yml",
+        "job_name": "Audit sécurité"
+      }
+    },
+    {
+      "id": "device-validation",
+      "name": "Validation sur appareil réel",
+      "description": "Confirmer le fonctionnement sur le matériel physique pris en charge ; une simulation ne suffit pas.",
+      "category": "compatibility",
+      "level": "compatibility",
+      "gate": "manual",
+      "required": true,
+      "platforms": [
+        "android"
+      ],
+      "execution": {
+        "mode": "manual"
+      }
+    }
+  ]
+}
