@@ -48,6 +48,10 @@ Sources :
 - [Guide officiel de migration vers Zensical](https://zensical.org/docs/compatibility/mkdocs/migration/)
 - [Zensical sur PyPI — version, licence et provenance](https://pypi.org/project/zensical/)
 
+## Contrôles complémentaires
+
+Le scan des secrets et le banc d'essai Zensical sont détaillés dans [T9 — Détection des secrets et évaluation de Zensical](T9-SECRET-SCANNING.md). Ils sont exécutés dans un workflow dédié afin de séparer les objectifs de détection et de comparaison des builds.
+
 ## Étapes suivantes
 
 1. Vérifier en CI la couverture réelle d'OSV sur les formats de dépendances du template et de dépôts dérivés.
