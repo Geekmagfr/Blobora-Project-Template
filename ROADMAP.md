@@ -52,14 +52,14 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [x] Assistant interactif/CLI de création de projet, configuration des profils et génération des consignes actives sans écraser les sources.
 - [x] Guide d'audit licences/dépendances/SBOM par écosystème avec outils facultatifs et limites documentées.
 - [x] Catalogue versionné, tests de validation des profils et de non-écrasement ; validation multi-projets réels reste à effectuer.
-- [ ] Revue et acceptation de la PR T5 par le mainteneur.
+- [x] PR T5 fusionnée dans main ; validation sur plusieurs projets réels à poursuivre.
 
 ## T6 — Manifeste des besoins d'environnement\n- [x] Définir un manifeste JSON versionné et son schéma.\n- [x] Rendre sa maintenance obligatoire dans le contrat commun des agents.\n- [x] Ajouter un exemple couvrant outils, fichiers de projet et matériel.\n- [x] Documenter la détection déclarative sans exécution de commandes issues du dépôt.\n- [ ] Valider le format et les usages sur plusieurs dépôts Blobora réels.\n- [ ] Étendre les outils locaux pour inventorier et diagnostiquer les besoins déclarés.\n\n## T7 — Stratégie de validation continue (CI-01)
-- [ ] Définir les niveaux de validation PR rapide, PR complète, compatibilité, livraison et maintenance.
+- [x] Définir les niveaux de validation PR rapide, PR complète, compatibilité, livraison et maintenance.
 - [x] Définir une CI documentaire proportionnée, distincte des validations applicatives, avec revue humaine des documents normatifs.
-- [ ] Formaliser le catalogue de contrôles, les exigences de sécurité et les règles de conception des workflows.
-- [ ] Rendre obligatoire l'analyse de couverture CI et la mise à jour des workflows par les agents IA.
-- [ ] Définir la distinction entre résultats automatisés, ignorés, non applicables et validations manuelles.
+- [x] Formaliser le catalogue de contrôles, les exigences de sécurité et les règles de conception des workflows.
+- [x] Rendre obligatoire l'analyse de couverture CI et la mise à jour des workflows par les agents IA.
+- [x] Définir la distinction entre résultats automatisés, ignorés, non applicables et validations manuelles.
 - [ ] Expérimenter l'adoption sur plusieurs dépôts Blobora avant de définir un éventuel manifeste machine-readable.
 
 ## T8 — Gouvernance architecturale et frontières entre projets
@@ -100,6 +100,17 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [x] Fournir un modèle de registre réutilisable et intégrer les règles au contrat commun des agents.
 - [ ] Valider le dispositif sur Blobora Portal et un autre dépôt existant.
 - [ ] Définir les besoins éventuels d'indexation ou d'automatisation après retour d'expérience.
+
+## T12 — Contrat de collaboration et conduite proactive des agents
+
+- [x] Formaliser les responsabilités du mainteneur, de l'agent coordinateur, des agents spécialisés, des outils locaux et de la CI.
+- [x] Décrire un cycle commun : comprendre, inspecter, rechercher, comparer, qualifier l'architecture, décider, planifier, réaliser, vérifier et rendre compte.
+- [x] Rendre explicites le devoir de conseil proactif, le droit de recommander de ne pas développer et la distinction entre proposition et décision approuvée.
+- [x] Encadrer la délégation conditionnelle, les tâches isolées et la revue réellement indépendante.
+- [x] Formaliser la sobriété du contexte et des tokens sans sacrifier les vérifications.
+- [x] Ajouter les contrôles de recherche, d'architecture, de sécurité et de preuves au modèle de PR.
+- [ ] Faire relire et accepter le contrat par le mainteneur.
+- [ ] Valider son adoption sur plusieurs dépôts Blobora et ajuster à partir des retours.
 
 ## Principes de livraison
 
