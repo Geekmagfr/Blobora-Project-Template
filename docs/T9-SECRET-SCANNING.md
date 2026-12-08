@@ -26,6 +26,17 @@ Le workflow `.github/workflows/t9-secret-scan-zensical.yml` :
 
 La validation de credentials et l'analyse d'identité/permissions sont explicitement désactivées. Le scanner détecte localement les motifs de secrets sans tenter de se connecter aux fournisseurs pour tester leur validité. Cela limite les effets de bord et évite d'envoyer les valeurs détectées à des API de validation.
 
+### Première validation CI
+
+Sur le commit de la PR #27, le workflow a produit les résultats suivants :
+- Betterleaks v1.10.1 a parcouru 144 commits et environ 464,65 Ko de données Git en 468 ms ; résultat : `no leaks found`.
+- Les deux builds de référence MkDocs ont réussi en mode strict.
+- Les deux builds Zensical 0.1.5 ont réussi en mode strict.
+- Le Hub local présente 11 pages HTML et le Hub public 7 pages HTML ; les deux ensembles de chemins sont identiques entre MkDocs et Zensical.
+- OSV-Scanner a analysé les deux manifestes Python (5 paquets déclarés au total) et retourné `No issues found`, code 0.
+
+Ces résultats valident l'intégration CI et la parité structurelle initiale. Ils ne constituent pas une revue visuelle ni une validation humaine de la recherche, des ancres, du rendu mobile, de l'accessibilité ou de tous les comportements interactifs.
+
 ### Limites et réponse à incident
 
 - Un scanner ne garantit jamais l'absence de secrets : les formats inconnus, secrets chiffrés, transformations inhabituelles et règles non couvertes peuvent échapper à la détection.
