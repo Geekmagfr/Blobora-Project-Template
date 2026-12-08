@@ -41,6 +41,14 @@ Une exigence doit avoir une formulation vérifiable, une priorité et au moins u
 ### A. Comprendre le besoin
 Décrire utilisateurs/acteurs, problème actuel, contexte, objectifs, résultats attendus, contraintes et hors-périmètre. Séparer faits établis, hypothèses et questions ouvertes. Ne pas préjuger de la solution.
 
+### B bis. Qualifier l'architecture et le dépôt
+
+Avant de figer les exigences techniques ou de coder, appliquer [la grille de qualification architecturale](ARCHITECTURE-PLACEMENT.md). Déterminer si le besoin relève du cœur de plateforme, d'un module natif, d'un projet indépendant, d'un module externe/adaptateur ou de l'intégration d'un tiers. Rechercher les dépôts et contrats déjà existants avant d'en créer un nouveau.
+
+La proposition identifie les responsabilités, l'autonomie hors plateforme, les usages multi-projets, le cycle de vie, les dépendances, les frontières de sécurité, les dépôts concernés et le mode d'intégration. Une application indépendante reste indépendante même si elle est lancée depuis la plateforme. Ne pas dupliquer un manifeste, une API ou un mécanisme d'installation déjà existant.
+
+Pour un choix structurant, un nouveau dépôt, une migration ou une évolution de contrat, consigner les options et conséquences dans une ADR et obtenir l'accord du mainteneur avant engagement. Pour un choix évident et réversible, l'agent peut poursuivre après avoir documenté sa justification. La formalisation est proportionnée au risque.
+
 ### B. Formaliser les exigences
 Identifier exigences fonctionnelles et non fonctionnelles : performance, sécurité, confidentialité, accessibilité, fiabilité, compatibilité, maintenabilité, contraintes physiques, réglementaires ou de fabrication selon le domaine. Définir priorité et vérification. Éviter les exigences redondantes ou non testables.
 
