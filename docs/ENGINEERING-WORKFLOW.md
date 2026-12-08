@@ -41,7 +41,7 @@ Une exigence doit avoir une formulation vérifiable, une priorité et au moins u
 ### A. Comprendre le besoin
 Décrire utilisateurs/acteurs, problème actuel, contexte, objectifs, résultats attendus, contraintes et hors-périmètre. Séparer faits établis, hypothèses et questions ouvertes. Ne pas préjuger de la solution.
 
-### B bis. Qualifier l'architecture et le dépôt
+### A bis. Qualifier l'architecture et le dépôt
 
 Avant de figer les exigences techniques ou de coder, appliquer [la grille de qualification architecturale](ARCHITECTURE-PLACEMENT.md). Déterminer si le besoin relève du cœur de plateforme, d'un module natif, d'un projet indépendant, d'un module externe/adaptateur ou de l'intégration d'un tiers. Rechercher les dépôts et contrats déjà existants avant d'en créer un nouveau.
 
