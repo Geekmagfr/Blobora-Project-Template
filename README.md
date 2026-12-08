@@ -27,7 +27,7 @@ Ce dépôt définit une méthode reproductible, indépendante d'un langage, d'un
 
 | Sujet | Document |
 |---|---|
-| Règles normatives des agents | [AGENTS.md](AGENTS.md) |
+| Règles normatives des agents | [AGENTS.md](AGENTS.md) |\n| Contrat de collaboration humain / IA | [docs/COLLABORATION-CONTRACT.md](docs/COLLABORATION-CONTRACT.md) |
 | Principes de conception | [docs/PRINCIPLES.md](docs/PRINCIPLES.md) |
 | Qualification architecturale et choix du dépôt | [docs/ARCHITECTURE-PLACEMENT.md](docs/ARCHITECTURE-PLACEMENT.md) |
 | Gouvernance IA | [docs/AGENT-GOVERNANCE.md](docs/AGENT-GOVERNANCE.md) |
