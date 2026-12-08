@@ -82,6 +82,16 @@ Conserver pour l'agent le travail de compréhension, arbitrage, conception, anal
 
 Suivre [docs/CI-STRATEGY.md](docs/CI-STRATEGY.md). Pour chaque changement technique, examiner la CI existante et automatiser les contrôles déterministes, reproductibles et pertinents dans les workflows du dépôt lorsque cela apporte une preuve utile.
 
+#### Adapter la CI à la nature du changement
+
+Qualifier les fichiers et les risques réellement modifiés avant de choisir les validations :
+- **Documentation seule** : exécuter les contrôles documentaires rapides pertinents (syntaxe/structure Markdown, liens internes, références, génération stricte si un site documentaire existe). Ne pas lancer les tests applicatifs, builds ou matrices runtime sans raison liée au contenu modifié.
+- **Documentation contenant des exemples exécutables, extraits de configuration, schémas ou contrats** : valider aussi ces éléments (exécution ciblée des exemples, parseurs, schémas ou validateurs correspondants). Un exemple présenté comme vérifié doit réellement être testé.
+- **Documentation normative** (architecture, ADR, exigences, sécurité, contrats, procédures de migration) : ajouter une revue humaine adaptée au risque. Une CI verte ne valide ni la justesse d'une décision ni son approbation.
+- **Code ou configuration exécutable** : lancer les contrôles techniques concernés ; pour une PR mixte, cumuler les contrôles documentaires et applicatifs pertinents.
+
+Les filtres de chemins ne doivent pas faire disparaître un contrôle requis ni laisser un statut obligatoire en attente. Documenter les contrôles ignorés et leur raison ; « skipped » et « not applicable » ne signifient jamais « passed ». Les workflows peuvent séparer CI documentaire et CI applicative pour réduire les coûts, à condition que les protections de fusion restent fiables.
+
 - Ajouter ou adapter les tests correspondant aux critères d'acceptation.
 - Mettre à jour les workflows dans la même PR si les contrôles, dépendances de test, plateformes supportées ou artefacts évoluent.
 - Vérifier déclencheurs et filtres de chemins, matrices, permissions minimales, secrets, délais, caches et coût.
