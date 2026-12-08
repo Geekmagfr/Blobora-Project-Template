@@ -177,3 +177,17 @@ En cas de conflit : instructions explicites du mainteneur pour la tâche, règle
 ## Project Hub — liberté graphique et éditoriale
 
 Respecter `docs/HUB-STYLE-AND-EDITORIAL.md` : thème et ton de la vitrine libres selon le projet ; documentation technique formelle, précise et professionnelle. Ne pas imposer le thème par défaut du template aux dépôts dérivés.
+
+## 10. Mémoire des idées, de la veille et des enseignements
+
+Appliquer [la gouvernance de la mémoire des idées et des connaissances](docs/IDEAS-AND-KNOWLEDGE.md).
+
+- Préserver les idées durables, pistes utiles et suggestions pertinentes issues du travail avec le mainteneur ou d'échanges avec les agents ; ne pas archiver chaque pensée fugace.
+- Distinguer proposition initiale, compléments de l'agent, faits vérifiés et décisions approuvées.
+- Conserver la provenance : mainteneur/contributeur, agent IA, co-construction, projet tiers ou expérimentation.
+- Signaler les projets open source et ressources intéressants même lorsqu'ils ne sont pas retenus ; relier leur fiche détaillée dans `docs/research/projects/` plutôt que dupliquer l'analyse.
+- Conserver les raisons d'un report ou d'un rejet lorsqu'elles apportent un enseignement réutilisable.
+- Lorsqu'une idée est convertie en besoin, exigence, spécification, jalon ou fonctionnalité, conserver son identifiant et ajouter le lien vers l'artefact résultant.
+- Ne jamais transformer seul une proposition en décision approuvée, priorité ferme ou engagement de livraison.
+- Utiliser le registre existant du dépôt (`IDEAS.md`, `IDEES.md` ou équivalent) et éviter de créer des registres concurrents.
+- Respecter les règles de confidentialité et de propriété intellectuelle ; ne pas recopier des contenus tiers protégés.
