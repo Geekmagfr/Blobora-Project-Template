@@ -38,6 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       app_changed: ${{ steps.classify.outputs.app_changed }}
+      docs_changed: ${{ steps.classify.outputs.docs_changed }}
       workflow_changed: ${{ steps.classify.outputs.workflow_changed }}
     steps:
       - uses: actions/checkout@v4
@@ -62,16 +63,19 @@ jobs:
             files="$(git diff --name-only "$base" "$head")"
           fi
           app=false
+          docs=false
           workflow=false
           while IFS= read -r file; do
             [[ -z "$file" ]] && continue
             case "$file" in
               .github/workflows/*.yml|.github/workflows/*.yaml) workflow=true ;;
+              *.md|docs/**|hub/**|mkdocs*.yml|requirements-hub.txt|README.md|ROADMAP.md|AGENTS.md|CLAUDE.md|CHATGPT.md|.github/copilot-instructions.md) docs=true ;;
               *) app=true ;;
             esac
           done <<< "$files"
           if [[ -z "$files" ]]; then app=true; fi
           echo "app_changed=$app" >> "$GITHUB_OUTPUT"
+          echo "docs_changed=$docs" >> "$GITHUB_OUTPUT"
           echo "workflow_changed=$workflow" >> "$GITHUB_OUTPUT"
 
   cli:
