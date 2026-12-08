@@ -49,7 +49,8 @@ Une PR documentaire mérite des validations automatisées, mais pas nécessairem
 
 | Nature du changement | Contrôles automatisés recommandés | Revue humaine |
 |---|---|---|
-| Texte/Markdown simple | structure et syntaxe Markdown, liens et ancres internes, références locales | relecture éditoriale selon le contexte |
+| Texte/Markdown simple et outillage documentaire dédié | structure et syntaxe Markdown, liens et ancres internes, références locales, compilation du vérificateur documentaire | relecture éditoriale selon le contexte |
+| Workflow CI ou configuration de pipeline | validation syntaxique YAML et analyse dédiée du workflow ; suite applicative uniquement si le code ou la configuration applicative change aussi | revue des déclencheurs, permissions, secrets, conditions et protections |
 | Documentation générée ou site documentaire | contrôles précédents, build strict du site, détection des avertissements pertinents | revue du rendu lorsque celui-ci change |
 | Exemples de code ou commandes | contrôles documentaires + validation/exécution ciblée des exemples sûrs et reproductibles | vérifier que les exemples sont adaptés et non dangereux |
 | JSON, YAML, manifestes, schémas ou extraits de configuration | parseur, schéma, cohérence avec les contrats et fichiers réels | revue des changements de contrat ou de comportement |
@@ -59,6 +60,8 @@ Une PR documentaire mérite des validations automatisées, mais pas nécessairem
 ### Règles d'application
 
 - Une modification exclusivement rédactionnelle ne déclenche pas automatiquement compilation, tests unitaires, tests d'intégration ou matrices de plateformes.
+- Le code qui sert uniquement à contrôler la documentation (par exemple un vérificateur de liens Markdown) relève de la famille documentaire : sa syntaxe et son comportement documentaire doivent être contrôlés sans déclencher toute la suite applicative.
+- Une modification limitée aux workflows CI ou à leur configuration déclenche une validation syntaxique et des contrôles spécifiques de pipeline ; elle ne déclenche pas à elle seule les tests applicatifs. Si la même PR modifie aussi le code ou la configuration de l'application, les contrôles correspondants s'ajoutent.
 - Une modification documentaire qui décrit ou contient un contrat machine-readable doit valider ce contrat ; la qualifier de « documentation seule » ne dispense pas de contrôler ses effets.
 - Les exemples annoncés comme testés doivent être exécutés dans un environnement contrôlé, ou explicitement signalés comme non exécutés.
 - Une CI documentaire légère peut être un workflow séparé. Les filtres `paths`/`paths-ignore` doivent être conçus avec les protections de branche : ne pas laisser un check requis bloqué parce que son workflow n'a pas démarré. Utiliser un check agrégé fiable ou une stratégie équivalente documentée.
