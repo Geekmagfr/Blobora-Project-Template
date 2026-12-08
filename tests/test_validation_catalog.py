@@ -91,7 +91,8 @@ class ValidationCatalogTests(unittest.TestCase):
     def test_agent_contract_documents_catalog_safety(self):
         contract = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
         self.assertIn(".blobora-validation.json", contract)
-        self.assertIn("ne jamais y ajouter ou exécuter des commandes", contract)
+        self.assertIn("strictement déclaratif", contract)
+        self.assertIn("`.blobora-validation.json`", contract)
 
 
 if __name__ == "__main__":
