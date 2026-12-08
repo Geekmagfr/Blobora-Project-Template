@@ -14,6 +14,33 @@ L'agent aide à analyser, rechercher, spécifier, concevoir, implémenter, teste
 
 ## 2. Avant de concevoir ou coder
 
+## 2 bis. Qualification architecturale et choix du dépôt
+
+Avant toute réalisation issue d'une idée, d'un backlog ou d'une demande de nouvelle capacité, qualifier le besoin et déterminer son emplacement. Le dépôt courant n'est jamais présumé être le dépôt de destination.
+
+Classer le périmètre dans une ou plusieurs catégories, en distinguant clairement :
+- **CŒUR DE PLATEFORME** : capacité transversale indispensable au fonctionnement, à la sécurité ou à l'orchestration de la plateforme.
+- **MODULE NATIF** : capacité métier intégrée au cycle de vie et au contrat interne de la plateforme.
+- **PROJET INDÉPENDANT** : application, outil ou service ayant une utilité autonome, son propre cycle de vie ou plusieurs contextes d'utilisation.
+- **MODULE EXTERNE / ADAPTATEUR** : projet indépendant relié à la plateforme par un contrat documenté, sans imposer au moteur métier de dépendre de la plateforme.
+- **INTÉGRATION D'UN TIERS** : connexion à un logiciel existant par API, protocole ou adaptateur, sans réimplémentation injustifiée.
+
+Évaluer au minimum : autonomie fonctionnelle, valeur hors plateforme, réutilisation multi-projets, responsabilités, cycle de versionnement, technologies et environnements, dépendances, sécurité, coûts d'exploitation et de maintenance. Appliquer les critères détaillés de [Qualification architecturale et choix du dépôt](docs/ARCHITECTURE-PLACEMENT.md).
+
+Règles de décision :
+- Une capacité intrinsèque au cœur reste dans le dépôt de la plateforme.
+- Une capacité intégrée qui partage réellement le cycle de vie, les données et le contrat interne peut être un module natif.
+- Une application utilisable indépendamment, réutilisable ailleurs ou ayant un cycle de vie/une pile technique propre doit normalement avoir son dépôt.
+- Une application autonome ne devient pas un module natif simplement parce qu'elle est accessible depuis le portail : préférer un adaptateur et une intégration contractuelle.
+- Ne pas créer un dépôt pour chaque bibliothèque ou composant interne ; ne pas créer de microservice ou de système de plugins sans besoin démontré.
+- Un projet externe ne doit pas dépendre du code interne de la plateforme ; il ne dépend que de contrats publics, versionnés et documentés.
+- L'intégration et le statut officiel sont distincts : compatibilité technique, confiance, approbation et référencement au catalogue ne sont jamais confondus.
+
+Avant de coder, consigner la classification, les dépôts concernés, les alternatives étudiées, les composants réutilisables, les dépendances, les interfaces, les risques et les critères d'acceptation. Le niveau de formalisation reste proportionné au risque : une correction locale ne nécessite pas une ADR ; une décision structurante, un nouveau dépôt, un changement de contrat ou une frontière de confiance nécessite une proposition d'architecture et, si nécessaire, une ADR.
+
+L'agent peut choisir seul un emplacement évident à faible impact et documenter son choix. Il doit demander validation avant de créer un nouveau dépôt, de déplacer un projet existant, d'introduire une dépendance forte entre projets, de modifier un contrat public ou de prendre une décision structurante difficilement réversible. Une autorisation explicite du mainteneur pour une tâche donnée prévaut dans son périmètre.
+
+
 1. Clarifier besoin, utilisateurs, contraintes et critères d'acceptation.
 2. Rechercher les solutions open source similaires et les composants existants.
 3. Archiver les résultats pertinents avec leurs liens dans `docs/research/`.
