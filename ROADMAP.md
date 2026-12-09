@@ -123,6 +123,17 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [ ] Faire relire et accepter le contrat par le mainteneur.
 - [ ] Valider son adoption sur plusieurs dépôts Blobora et ajuster à partir des retours.
 
+
+### T12.1 — Transition prioritaire vers les agents de code (décision du 9 décembre 2026)
+
+Voir [mode opératoire](docs/CODING-AGENT-WORKFLOW.md). Priorité transversale avant les nouveaux chantiers non urgents ; ne pas interrompre une correction de sécurité ou un travail en cours sans évaluation.
+
+- [ ] Revoir et accepter le mode opératoire et les garde-fous.
+- [ ] Pilote Local Manager : prise en main du clone local, permissions et tests simulés.
+- [ ] Diagnostic matériel Apple Container en lecture seule, sans intervention de l'humain comme relais de commandes.
+- [ ] Première mission complète jusqu'à une PR vérifiée et bilan des interventions humaines.
+- [ ] Retour d'expérience et décision de généralisation progressive à Portal et aux autres dépôts concernés.
+
 ## T7 — Extension CI-04 : consolidation transversale et efficacité
 
 Voir [audit CI-04](docs/CI-TRANSVERSAL-AUDIT.md) et [veille CI](docs/research/reports/2026-12-09-ci-transversal.md). Plan proposé, résultats à vérifier avant de cocher les étapes.
