@@ -131,7 +131,7 @@ Voir [audit CI-04](docs/CI-TRANSVERSAL-AUDIT.md) et [veille CI](docs/research/re
 - [x] CI-04.2 — Classificateur portable et tests de couverture, sans affaiblissement (PR 31 fusionnée, quatre workflows réussis).
 - [x] CI-04.3 — Pilote Hub mutualisé Automotive / Slot Racing (PR Automotive 13 et Slot Racing 14 fusionnées, trois contrôles exécutés pour chaque dépôt).
 - [ ] CI-04.4 — Pilote T2/T4 : déduplication des pushes de branche, checks agrégés ; mesures après fusion et validation des scénarios restantes.
-- [ ] CI-04.5 — [Contrat de preuve compacte proposé](docs/CI-EVIDENCE-CONTRACT.md), schéma et exemple ; collecteur Local Manager à adapter.
+- [ ] CI-04.5 — [Contrat de preuve compacte](docs/CI-EVIDENCE-CONTRACT.md), schéma et exemple ; collecteur opt-in Local Manager (PR 27 fusionnée, jobs macOS non confirmés lors du relevé). [ADR de preuve du checkout proposée](docs/adr/0001-ci-checkout-evidence.md) ; expérimentation, attestation fiable et synthèse humaine restantes.
 - [ ] CI-04.6 — Prototype Forgejo/runner isolé dans test-cicd sur Mac Mini M4.
 - [ ] CI-04.7 — Adoption graduelle Portal et autres dépôts concernés.
 - [ ] CI-04.8 — Maintenance et livraison à blanc, en coordination T9.

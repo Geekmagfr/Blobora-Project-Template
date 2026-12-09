@@ -32,3 +32,7 @@ Un skip est un constat du fournisseur, pas la preuve que l'omission était justi
 4. Rapport compact humain : nombre de contrôles par état et liens construits pour anomalies ; ne pas masquer les inconnues. Mesurer taille du rapport avant/après, aucune conversion arbitraire en tokens.
 
 Les tests du schéma et des exemples ne prouvent pas la collecte réelle. Cette PR est une proposition versionnée, pas l'adoption du format par Local Manager ni une garantie de compatibilité Forgejo.
+
+## État du pilote
+
+Le collecteur opt-in a été intégré dans [Local Manager PR 27](https://github.com/Geekmagfr/Blobora-Local-Manager/pull/27). Les tests locaux et le rejeu de métadonnées GitHub ont été rapportés ; la matrice macOS n'était pas confirmée au relevé. Le mode JSON ne produit pas encore de preuve positive de checkout. La [proposition ADR-0001](adr/0001-ci-checkout-evidence.md) définit les conditions de confiance et le laboratoire avant toute extension des états attestés. Le rapport humain et les mesures de taille restent à réaliser.
