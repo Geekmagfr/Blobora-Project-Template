@@ -103,6 +103,8 @@ Répartition indicative, à adapter :
 
 L'agent coordinateur évite les modifications concurrentes des mêmes fichiers, consolide les résultats et reste responsable de la cohérence globale. La délégation n'efface jamais l'obligation de vérifier les résultats.
 
+Le [mode opératoire T12.1](CODING-AGENT-WORKFLOW.md) précise le routage des missions entre agents conversationnels, agents de code locaux/cloud et CI, ainsi que la passation par Git.
+
 ## 8. Sobriété du contexte et des tokens
 
 L'objectif est de réduire le contexte transmis et les opérations redondantes sans réduire la qualité des preuves.
