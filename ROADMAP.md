@@ -123,6 +123,19 @@ Un jalon n'est terminé que lorsque ses livrables sont présents, vérifiés et 
 - [ ] Faire relire et accepter le contrat par le mainteneur.
 - [ ] Valider son adoption sur plusieurs dépôts Blobora et ajuster à partir des retours.
 
+## T7 — Extension CI-04 : consolidation transversale et efficacité
+
+Voir [audit CI-04](docs/CI-TRANSVERSAL-AUDIT.md) et [veille CI](docs/research/reports/2026-12-09-ci-transversal.md). Plan proposé, résultats à vérifier avant de cocher les étapes.
+
+- [ ] CI-04.1 — Revoir et accepter l'audit et la baseline.
+- [ ] CI-04.2 — Classificateur portable et tests de couverture, sans affaiblissement.
+- [ ] CI-04.3 — Pilote Hub mutualisé Automotive / Slot Racing.
+- [ ] CI-04.4 — Déduplication mesurée et stabilité des checks requis.
+- [ ] CI-04.5 — Preuves compactes CI pour agents et Local Manager (extension proposée de CI-03).
+- [ ] CI-04.6 — Prototype Forgejo/runner isolé dans test-cicd sur Mac Mini M4.
+- [ ] CI-04.7 — Adoption graduelle Portal et autres dépôts concernés.
+- [ ] CI-04.8 — Maintenance et livraison à blanc, en coordination T9.
+
 ## Principes de livraison
 
 - Ne pas marquer une capacité comme terminée sur la seule base de sa documentation.
