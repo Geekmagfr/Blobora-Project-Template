@@ -13,6 +13,7 @@ on:
       - "scripts/t1.py"
       - "hub/**"
       - "tests/**"
+      - "scripts/ci_changes.py"
       - ".blobora.toml"
       - "mkdocs*.yml"
       - "requirements-hub.txt"
@@ -44,39 +45,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - id: classify
-        shell: bash
-        run: |
-          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
-            base="${{ github.event.pull_request.base.sha }}"
-            head="${{ github.event.pull_request.head.sha }}"
-          elif [[ "${{ github.event_name }}" == "push" ]]; then
-            base="${{ github.event.before }}"
-            head="${{ github.sha }}"
-          else
-            base=""
-            head="${{ github.sha }}"
-          fi
-          if [[ -z "$base" || "$base" =~ ^0+$ ]]; then
-            files="$(git ls-files)"
-          else
-            files="$(git diff --name-only "$base" "$head")"
-          fi
-          app=false
-          docs=false
-          workflow=false
-          while IFS= read -r file; do
-            [[ -z "$file" ]] && continue
-            case "$file" in
-              .github/workflows/*.yml|.github/workflows/*.yaml) workflow=true ;;
-              *.md|docs/**|hub/**|mkdocs*.yml|requirements-hub.txt|README.md|ROADMAP.md|AGENTS.md|CLAUDE.md|CHATGPT.md|.github/copilot-instructions.md) docs=true ;;
-              *) app=true ;;
-            esac
-          done <<< "$files"
-          if [[ -z "$files" ]]; then app=true; fi
-          echo "app_changed=$app" >> "$GITHUB_OUTPUT"
-          echo "docs_changed=$docs" >> "$GITHUB_OUTPUT"
-          echo "workflow_changed=$workflow" >> "$GITHUB_OUTPUT"
+        env:
+          CI_EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: python scripts/ci_changes.py --profile template-cli --event "$CI_EVENT" --base "$BASE_SHA" --head "$HEAD_SHA" --github-output "$GITHUB_OUTPUT"
 
   cli:
     needs: changes
