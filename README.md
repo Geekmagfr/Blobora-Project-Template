@@ -43,6 +43,7 @@ Ce dépôt définit une méthode reproductible, indépendante d'un langage, d'un
 | Profils spécialisés | [profiles/README.md](profiles/README.md) |
 | Manifeste des besoins d'environnement | [docs/ENVIRONMENT-MANIFEST.md](docs/ENVIRONMENT-MANIFEST.md) |
 | Stratégie de validation continue (CI) | [docs/CI-STRATEGY.md](docs/CI-STRATEGY.md) |
+| Audit et consolidation CI/CD transversale | [docs/CI-TRANSVERSAL-AUDIT.md](docs/CI-TRANSVERSAL-AUDIT.md) |
 | Contrat déclaratif du catalogue de validations | [docs/CI-VALIDATION-CONTRACT.md](docs/CI-VALIDATION-CONTRACT.md) |
 | Schéma du catalogue de validations | [schemas/validation-catalog.schema.json](schemas/validation-catalog.schema.json) |
 | Adaptateurs d'agents | [docs/AGENT-ADAPTERS.md](docs/AGENT-ADAPTERS.md) |
