@@ -24,3 +24,17 @@ Les jobs ignorés par une condition de qualification sont explicitement marqués
 ## Limites
 
 L'analyse Ruby valide la syntaxe YAML des workflows ; elle ne remplace pas une revue des permissions, déclencheurs, expressions, secrets et conditions. La revue humaine du pipeline reste obligatoire pour les changements sensibles.
+
+
+## CI-04.2 — Classificateur commun portable
+
+Le Template pilote `scripts/ci_changes.py`, sans dépendance nouvelle (Git et Python 3.11+ déjà déclarés). Les profils fixes template-cli et template-hub conservent les différences existantes ; portal et local-manager sont proposés pour une adoption ultérieure, non déployée. Le script ne lit ni n'exécute de commande provenant d'un manifeste. Les workflows conservent leurs noms, jobs, conditions et suites de tests ; seul le mécanisme de qualification est remplacé.
+
+Pour une PR, comparer le SHA de la base au SHA du commit effectivement testé (fusion de test GitHub). Pour un push, utiliser before et le commit testé. Vérifier les SHA complets et l'ascendance ; Git fournit des chemins délimités par NUL et les renommages sont traités comme suppression + ajout. Un événement manuel, une référence manquante, un historique divergent, un checkout différent, un diff vide ou une erreur Git déclenche les trois familles. Les chemins inconnus déclenchent les contrôles applicatifs ; les contrats non Markdown sous docs/hub déclenchent aussi les contrôles applicatifs. Une modification du classificateur ou de ses tests déclenche toutes les familles. Les sorties GitHub sont limitées à trois booléens ; le résumé JSON ne contient aucun chemin ou contenu issu de la PR.
+
+Exemple local depuis la racine (les deux SHA doivent désigner le dépôt local, head doit correspondre au checkout) :
+
+    python3 scripts/ci_changes.py --profile template-cli --event push --base "$(git rev-parse HEAD^)" --head "$(git rev-parse HEAD)"
+    python3 -m unittest discover -s tests -p test_ci_changes.py -v
+
+Le pilote n'introduit pas de service ni de dépendance inter-dépôt. L'alternative d'un filtre Actions tiers reste à évaluer si le besoin évolue ; la logique spécifique aux profils et aux comparaisons Git justifie ici un script minimal, fondé sur Git et la bibliothèque standard. La parité Forgejo réelle, l'adoption Portal/Local Manager, la réduction des durées et les protections agrégées feront l'objet des lots suivants. Aucun gain n'est encore mesuré.
