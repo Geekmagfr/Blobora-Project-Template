@@ -1,0 +1,31 @@
+name: Project Hub action pilot
+on:
+  pull_request:
+    paths:
+      - ".github/actions/project-hub/**"
+      - ".github/workflows/project-hub-action.yml"
+      - "hub/**"
+      - "mkdocs*.yml"
+      - "scripts/hub.py"
+      - "requirements-hub.txt"
+  push:
+    branches: [main]
+    paths:
+      - ".github/actions/project-hub/**"
+      - ".github/workflows/project-hub-action.yml"
+      - "hub/**"
+      - "mkdocs*.yml"
+      - "scripts/hub.py"
+      - "requirements-hub.txt"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/project-hub
