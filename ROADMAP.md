@@ -129,8 +129,8 @@ Voir [audit CI-04](docs/CI-TRANSVERSAL-AUDIT.md) et [veille CI](docs/research/re
 
 - [x] CI-04.1 — Revoir et accepter l'audit et la baseline (PR 30 fusionnée, cinq workflows réussis).
 - [x] CI-04.2 — Classificateur portable et tests de couverture, sans affaiblissement (PR 31 fusionnée, quatre workflows réussis).
-- [ ] CI-04.3 — Pilote Hub mutualisé Automotive / Slot Racing.
-- [ ] CI-04.4 — Déduplication mesurée et stabilité des checks requis.
+- [x] CI-04.3 — Pilote Hub mutualisé Automotive / Slot Racing (PR Automotive 13 et Slot Racing 14 fusionnées, trois contrôles exécutés pour chaque dépôt).
+- [ ] CI-04.4 — Pilote T2/T4 : déduplication des pushes de branche, checks agrégés ; mesures après fusion et validation des scénarios restantes.
 - [ ] CI-04.5 — Preuves compactes CI pour agents et Local Manager (extension proposée de CI-03).
 - [ ] CI-04.6 — Prototype Forgejo/runner isolé dans test-cicd sur Mac Mini M4.
 - [ ] CI-04.7 — Adoption graduelle Portal et autres dépôts concernés.
