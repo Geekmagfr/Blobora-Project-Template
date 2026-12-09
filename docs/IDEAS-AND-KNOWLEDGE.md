@@ -84,3 +84,27 @@ Le registre peut être public si son contenu est destiné à l'être. Ne jamais 
 Les agents doivent signaler les idées et ressources pertinentes rencontrées pendant leur travail, proposer leur archivage et, dans le périmètre autorisé, mettre à jour le registre et ses liens. Ils doivent préserver la provenance et ne pas transformer seuls une proposition en décision approuvée ou en engagement de réalisation.
 
 Un agent peut enrichir une idée avec des pistes et des risques, mais doit distinguer explicitement les ajouts de la proposition d'origine. Les décisions importantes restent soumises à la gouvernance et aux validations du mainteneur.
+
+## Capitaliser les incidents techniques et les essais matériels
+
+Exemple de référence : [retour d'expérience Blobora Portal — Apple Container, exFAT et réseau, 09/12/2026](https://github.com/Geekmagfr/Blobora-Portal/blob/41027c41f5c9984d365b259e33da7431c7914e56/docs/development/troubleshooting/apple-container-exfat-virtiofs.md). Les échecs de réouverture de fichiers malgré des métadonnées valides et le changement d'IP d'une base après redémarrage ont conduit à distinguer preuve, hypothèse, contournement et correction pérenne.
+
+Pour chaque incident significatif, archiver une fiche de dépannage dans le dépôt responsable, reliée à la documentation d'exploitation et aux jalons concernés. Éviter la duplication : les autres projets référencent la source et traduisent les enseignements en exigences propres à leur périmètre.
+
+Structure recommandée :
+
+1. Date, versions exactes, architecture, moteur, système de fichiers, mode de montage, contexte, profil et commit ; distinguer les informations inconnues.
+2. Symptômes exacts, impact, résultat attendu et réel ; reproducteur minimal et isolé, sans action destructive ni donnée réelle.
+3. Hypothèses testées, résultats positifs et négatifs, contrôles différentiels, références aux essais numérotés.
+4. Cause établie ou hypothèse explicitement qualifiée ; ne pas généraliser à d'autres versions ou environnements sans preuve.
+5. Contournement réellement vérifié, conditions d'application, limites, risques, retour arrière et préservation des données.
+6. Correction proposée, propriétaire, critères de régression, validations encore manquantes, état du suivi et lien vers PR/jalon.
+
+Principes réutilisables :
+
+- Mesurer la fonctionnalité réelle (lecture du contenu et non seule existence du fichier ; requête SQL/HTTP et non seul état running). Tester le cycle de vie, les changements d'identité/adresse et la persistance.
+- Séparer code, dépendances reconstructibles et données persistantes lorsque pertinent. Tester sauvegarde et restauration, droits et confidentialité ; ne jamais masquer un état existant par un volume vide sans migration contrôlée.
+- Automatiser les scénarios reproductibles en CI quand possible, mais distinguer résultats simulés et essais sur matériel réel. Indiquer clairement non testé, échec, réussite et réussite partielle.
+- Pour une campagne interactive, numéroter les essais, identifier visuellement leur début, journaliser stdout/stderr et le code retour réel, avec un fichier distinct horodaté (exemple : `test-001-2026-12-09_14-17-04.log`). Ne pas faire dépendre la réussite du seul code retour de tee.
+- Conserver les journaux bruts localement avec accès limité et politique de rétention ; publier uniquement des extraits nécessaires expurgés des secrets, données personnelles, cookies et chemins d'hôte. Ne jamais déposer une configuration réelle ou un dump brut dans un dépôt public.
+- Transformer les enseignements en tests, critères d'acceptation et documentation, sans confondre une proposition de correction avec sa livraison. La fiche de retour d'expérience ne remplace ni ADR ni décision d'architecture lorsque celle-ci est requise.
