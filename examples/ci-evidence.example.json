@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "repository": "example/project",
+  "requested_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "collected_at": "2026-12-09T14:00:00Z",
+  "checks": [
+    {
+      "check_id": "unit-tests",
+      "status": "passed",
+      "reason": "job_success",
+      "evidence": {
+        "provider": "github_actions",
+        "workflow_file": ".github/workflows/ci.yml",
+        "run_id": 123,
+        "run_attempt": 1,
+        "job_id": 456,
+        "event": "push",
+        "reported_head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tested_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sha_basis": "verified_checkout",
+        "duration_seconds": 12
+      }
+    },
+    {
+      "check_id": "hub-build",
+      "status": "unknown",
+      "reason": "sha_unverified",
+      "evidence": {
+        "provider": "github_actions",
+        "workflow_file": ".github/workflows/hub.yml",
+        "run_id": 124,
+        "run_attempt": 1,
+        "job_id": 457,
+        "event": "pull_request",
+        "reported_head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tested_sha": null,
+        "sha_basis": "unverified",
+        "duration_seconds": 9
+      }
+    },
+    {
+      "check_id": "mac-hardware",
+      "status": "manual_required",
+      "reason": "manual_check",
+      "evidence": null
+    }
+  ]
+}
