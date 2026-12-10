@@ -2,6 +2,8 @@
 
 Ce guide complète [LICENSING.md](LICENSING.md). Il propose des points de départ, pas une certification juridique ou de sécurité. Les outils et commandes sont facultatifs : sélectionner ceux qui correspondent aux technologies réellement utilisées.
 
+Pour l'état concret des dépôts de l'écosystème, les profils d'adoption et les contrôles restant à vérifier, voir [l'audit préliminaire d'adoption du socle qualité et sécurité](ECOSYSTEM-SECURITY-ADOPTION.md). Cet inventaire distingue les faits constatés des éléments à confirmer et ne remplace pas l'audit technique complet de chaque dépôt.
+
 ## Principes communs
 
 1. Identifier les manifestes, lockfiles, sous-modules, dépendances embarquées et artefacts distribués.
