@@ -5,5 +5,5 @@ mkdocs-material==9.8.2
 
 # Versions directes de dépendances transitives épinglées pour appliquer les correctifs OSV.
 # Dependabot surveille ces pins comme les autres dépendances Python.
-certifi==2026.10.18
+certifi==2026.11.20
 idna==3.15
