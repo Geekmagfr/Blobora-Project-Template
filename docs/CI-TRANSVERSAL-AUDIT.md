@@ -70,3 +70,44 @@ Chaque lot passe par PR distincte, tests reproductibles et revue. La CI verte ne
 ## 7. Veille et décisions
 
 Voir [registre de veille CI](research/reports/2026-12-09-ci-transversal.md). L'adoption d'un outil, le changement de forge active et la création éventuelle d'un dépôt dédié feront l'objet d'une décision explicite après expérimentation.
+
+
+## 8. Relevé du 10 décembre 2026 — session autonome sans poste local
+
+Périmètre inchangé : Portal, Template, Local Manager, Automotive, Slot Racing et test-cicd. Gaming et Blocky-SR exclus. Relevé des PR ouvertes et trois dernières exécutions par dépôt, puis recherche des runs par SHA de tête des PR et seconde lecture de leur état de fusion. Les résultats de workflow ne signifient pas que chaque job a été exécuté, ni que les protections requises ou une fusion ont été approuvées.
+
+| Dépôt | PR | SHA de tête (préfixe) | Fusion technique API | Preuves CI à ce SHA |
+|---|---|---|---|---|
+| Blobora-Project-Template | [#28](https://github.com/Geekmagfr/Blobora-Project-Template/pull/28) | da880ac674fb | sans conflit signalé | 7 exécutions réussies |
+| Blobora-Project-Template | [#26](https://github.com/Geekmagfr/Blobora-Project-Template/pull/26) | c37dec58cb81 | sans conflit signalé | 6 exécutions réussies |
+| Blobora-Project-Template | [#25](https://github.com/Geekmagfr/Blobora-Project-Template/pull/25) | e5bb7f4b4aee | sans conflit signalé | 6 exécutions réussies |
+| Blobora-Project-Template | [#24](https://github.com/Geekmagfr/Blobora-Project-Template/pull/24) | 103d0790aa98 | sans conflit signalé | 9 exécutions réussies |
+| Blobora-Project-Template | [#23](https://github.com/Geekmagfr/Blobora-Project-Template/pull/23) | b4c27c721023 | sans conflit signalé | 8 exécutions réussies |
+| Blobora-Project-Template | [#22](https://github.com/Geekmagfr/Blobora-Project-Template/pull/22) | e12e1f97e530 | sans conflit signalé | 6 exécutions réussies |
+| Blobora-Portal | [#113](https://github.com/Geekmagfr/Blobora-Portal/pull/113) | 87bec1db5433 | conflit | 1 exécutions réussies |
+| Blobora-Portal | [#108](https://github.com/Geekmagfr/Blobora-Portal/pull/108) | 8ec71cf70118 | sans conflit signalé | 1 exécutions réussies |
+| Blobora-Portal | [#107](https://github.com/Geekmagfr/Blobora-Portal/pull/107) | 27de2c16c2df | sans conflit signalé | 1 exécutions réussies |
+| Blobora-Automotive | [#12](https://github.com/Geekmagfr/Blobora-Automotive/pull/12) | ffe856ce8812 | sans conflit signalé | aucune exécution trouvée |
+| test-cicd | [#2](https://github.com/Geekmagfr/test-cicd/pull/2) | 64488a7cb2c3 | conflit | aucune exécution trouvée |
+
+### CI-04 : travaux et limites
+
+- CI-04.2 et CI-04.3 sont déclarés livrés dans la roadmap ; les workflows Hub de Slot Racing et Automotive portent le même blob 70f643863ff2246dccd2b53b5635261e2b72574b. Leurs dernières exécutions sur main sont réussies : [Automotive](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48322466706), [Slot Racing](https://github.com/Geekmagfr/Blobora-Slot-Racing/actions/runs/48322866703). Cela prouve le contrôle Hub, pas les fonctionnalités.
+- CI-04.4 : ne pas considérer la déduplication validée sans scénario PR/push main et mesure avant/après. Inventorier les checks requis avant toute modification des déclencheurs. CI-04.7 : Local Manager utilise encore un classificateur Bash avec git diff --name-only ; candidat à l'adoption du classificateur commun après test de parité.
+- CI-04.5 : le run [Local Manager 48359924225](https://github.com/Geekmagfr/Blobora-Local-Manager/actions/runs/48359924225) est rouge ; six jobs réussis, deux annulés (Git Core macOS et manifestes Python 3.11 macOS). Aucun job en échec de test explicite dans ce relevé. SHA 3202b2406b46174a6af6d9cafaa8b85d0fece764, distinct du main courant 045c705f3415b1c7a70140351344c33002bf1fd5 ; aucun run trouvé pour ce dernier SHA. Ne pas relancer l'ancien SHA comme preuve du nouveau. Cause de l'annulation inconnue ; ne pas retirer macOS ni augmenter arbitrairement les délais.
+- CI-04.6 : la PR du prototype Forgejo #5 est fusionnée dans le laboratoire ; [run GitHub 48493513153](https://github.com/Geekmagfr/test-cicd/actions/runs/48493513153) réussi. Les essais Forgejo ARM64, isolation, redémarrage, sauvegarde et performances HDD/SSD restent à faire sur matériel. L'annexe de veille de la PR #2 conflictuelle a été reprise sur main dans [PR #6](https://github.com/Geekmagfr/test-cicd/pull/6), sans écraser les références récentes ; pas de fusion.
+- T12.1 : cette session illustre le chemin de secours cloud via GitHub : inspection, branche, PR, revue humaine. Pas de preuve d'accès Codex Local, de mesure des tokens ou de diagnostic Apple Container réel.
+
+### T9 et jalons fonctionnels : ordre proposé à la revue
+
+| Sujet | Prochain lot isolable | Limite / décision |
+|---|---|---|
+| T9 Template | Examiner séparément #28 puis les cinq PR Dependabot ; requalifier le SHA courant et les références d'actions | Les mises à niveau majeures checkout/setup-python exigent une revue de compatibilité Forgejo ; CI verte seule insuffisante |
+| Portal SEC-02 / SEC-04 | Inventaire Composer et verrouillage ; séparer SBOM source et artefact ; préparer une matrice PHP et les preuves de dépréciation | Ne pas revendiquer une absence de vulnérabilité sans scan ; aucune mise à niveau automatique |
+| Portal CORE-53 / WIK-03 | Relire #107 avant #108 ; la base de #108 est core53-consolidation-main et non main | Vérifier les dépendances et la migration ; essais BookStack réels différés |
+| Portal CORE-43 / CORE-44 | Tests de jetons, expiration, réutilisation, confidentialité, concurrence et invalidation des sessions | CORE-44 dépend de CORE-43 ; recette courriel/VPS indispensable |
+| Automotive CORE-01 | Contrat Vehicle API v1 et fixtures exclusivement synthétiques avant SIM-01 | Revue du contrat public avant adoption, aucune donnée véhicule ou commande de bus réelle |
+| Slot Racing INFRA-AI | Réconcilier état A1 et PR réellement ouvertes avant A2 catalogue | Aucun jalon fonctionnel ni validation dimensionnelle déduit de la CI Hub |
+| Boîte à idées | PR Portal #113 conflictuelle : comparer les apports au document IDEES-GOUVERNANCE actuel et préserver IDEES.md / IDEES_IA.md distincts ; ID-45 et ID-46 restent capturées | Ne pas écraser les entrées ni transformer en tâches ; revue de la PR Automotive #12 séparément |
+
+Ce relevé est une preuve documentaire datée, pas une validation des logiciels. Aucun déploiement, ajout de dépendance, modification de protection, fusion ou test matériel. L'ordre proposé n'est pas une nouvelle priorité approuvée. Les vérifications de code, de licences, de vulnérabilités détaillées et de protection restent à réaliser par lot.
