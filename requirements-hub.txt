@@ -1,7 +1,7 @@
 # Générateur statique du Project Hub, isolé des outils CLI T1/T2.
 # Material for MkDocs est en maintenance jusqu'au 5 mai 2027 ; évaluer Zensical avant cette échéance.
 mkdocs==1.6.1
-mkdocs-material==9.8.2
+mkdocs-material==9.8.3
 
 # Versions directes de dépendances transitives épinglées pour appliquer les correctifs OSV.
 # Dependabot surveille ces pins comme les autres dépendances Python.
